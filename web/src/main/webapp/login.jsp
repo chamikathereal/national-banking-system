@@ -8,9 +8,21 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
-    <title>Title</title>
+    <title><title>Login - National Banking System</title>
 </head>
 <body>
+    <h2>Login to National Banking System</h2>
+    <form method="post" action="login">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required/><br/><br/>
 
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required/><br/><br/>
+
+        <input type="submit" value="Login"/>
+    </form>
+    <c:if test="${not empty param.error}">
+        <p style="color:red;">Invalid username or password. Please try again.</p>
+    </c:if>
 </body>
 </html>

@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>security</artifactId>
-    <packaging>ejb</packaging>
+    <packaging>jar</packaging>
     <name>nbs-security</name>
 
     <properties>
@@ -18,6 +18,20 @@
         <maven.compiler.target>11</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>10.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>lk.nationalbanking.nbs</groupId>
+            <artifactId>ejb</artifactId>
+            <version>1.0</version>
+        </dependency>
+    </dependencies>
 
     <build>
         <finalName>${project.name}</finalName>
