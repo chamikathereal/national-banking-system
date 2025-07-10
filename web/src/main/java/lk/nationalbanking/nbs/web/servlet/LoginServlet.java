@@ -11,12 +11,12 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lk.nationalbanking.nbs.ejb.service.AuditLogServiceBean;
+import lk.nationalbanking.nbs.core.interfaces.AuditLogService;
 import lk.nationalbanking.nbs.security.RoleConstants;
+
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.Set;
 
 // Adjust the URL pattern as needed
 @WebServlet("/login")
@@ -25,8 +25,8 @@ public class LoginServlet extends HttpServlet {
     @Inject
     private SecurityContext securityContext;
 
-    @Inject
-    private AuditLogServiceBean auditLogService;
+    @EJB
+    private AuditLogService auditLogService;
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -42,8 +42,16 @@ public class LoginServlet extends HttpServlet {
         System.out.println("Username: " + username);
         System.out.println("Password: " + password);
 
-        System.out.println("Parameters: " + params);
+        System.out.println("Parameters: " + params.getCredential());
         System.out.println("Authentication status: " + status);
+
+        if (securityContext == null) {
+            throw new ServletException("SecurityContext injection failed.");
+        }
+        if (auditLogService == null) {
+            throw new ServletException("AuditLogService injection failed.");
+        }
+
 
         if (status == AuthenticationStatus.SUCCESS) {
             auditLogService.log(username, "LOGIN", "SUCCESS", "User logged in successfully",LocalDateTime.now());
@@ -51,16 +59,10 @@ public class LoginServlet extends HttpServlet {
             System.out.println("User logged in successfully");
             System.out.println("Authentication status: " + status);
 
-            // Redirect based on role
-            if (request.isUserInRole(RoleConstants.ADMIN)) {
-                response.sendRedirect(request.getContextPath() + "/admin/admin_dashboard.jsp");
-            } else if (request.isUserInRole(RoleConstants.STAFF)) {
-                response.sendRedirect(request.getContextPath() + "/staff_dashboard.jsp");
-            } else if (request.isUserInRole(RoleConstants.CUSTOMER)) {
-                response.sendRedirect(request.getContextPath() + "/user/dashboard.jsp");
-            } else {
-                response.sendRedirect(request.getContextPath() + "/login.jsp");
-            }
+            System.out.println("RoleConstant: " + request.isUserInRole(RoleConstants.ADMIN));
+
+            response.sendRedirect(request.getContextPath() + "/redirector");
+//            return;
 
         } else {
 

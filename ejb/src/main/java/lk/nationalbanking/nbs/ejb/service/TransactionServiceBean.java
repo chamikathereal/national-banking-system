@@ -5,6 +5,7 @@ import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
+import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.Transaction;
 
@@ -13,11 +14,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Stateless
-public class TransactionServiceBean {
+public class TransactionServiceBean implements TransactionService {
 
     @PersistenceContext
     private EntityManager em;
 
+    @Override
     @RolesAllowed("CUSTOMER")
     @Transactional
     public void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception {
@@ -42,6 +44,7 @@ public class TransactionServiceBean {
         em.merge(to);
     }
 
+    @Override
     public List<Transaction> getTransactionsForAccount(String accountNumber) {
         return em.createQuery(
                         "SELECT t FROM Transaction t WHERE t.account.accountNumber = :accountNumber ORDER BY t.timestamp DESC",

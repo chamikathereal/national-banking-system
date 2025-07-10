@@ -1,13 +1,8 @@
 package lk.nationalbanking.nbs.ejb.service;
 
 import jakarta.annotation.Resource;
-import jakarta.ejb.EJB;
-import jakarta.ejb.Stateless;
-import jakarta.ejb.Timeout;
-import jakarta.ejb.Timer;
-import jakarta.ejb.TimerConfig;
-import jakarta.ejb.TimerService;
-import jakarta.inject.Inject;
+import jakarta.ejb.*;
+import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.TransferDetails;
 
 import java.math.BigDecimal;
@@ -18,8 +13,8 @@ public class ScheduledTaskBean {
     @Resource
     TimerService timerService;
 
-    @Inject
-    private TransactionServiceBean transactionService;
+    @EJB
+    private TransactionService transactionService;
 
     public void scheduleTransfer(String fromAcc, String toAcc, BigDecimal amount, String description, java.util.Date execTime) {
         TransferDetails details = new TransferDetails(fromAcc, toAcc, amount, description);

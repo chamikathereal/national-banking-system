@@ -3,17 +3,19 @@ package lk.nationalbanking.nbs.ejb.service;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import lk.nationalbanking.nbs.core.interfaces.AuditLogService;
 import lk.nationalbanking.nbs.core.model.AuditLog;
 
 import java.time.LocalDateTime;
 
 @Stateless
-public class AuditLogServiceBean {
+public class AuditLogServiceBean implements AuditLogService {
 
     @PersistenceContext
     private EntityManager em;
 
-    public void log(String username, String action, String outcome, String details,LocalDateTime timestamp) {
+    @Override
+    public void log(String username, String action, String outcome, String details, LocalDateTime timestamp) {
         AuditLog log = new AuditLog();
         log.setUsername(username);
         log.setAction(action);
@@ -21,6 +23,12 @@ public class AuditLogServiceBean {
         log.setDetails(details);
         log.setTimestamp(timestamp);
         em.persist(log);
-        System.out.println("AuditLogServiceBean: " + "Username: " + log.getUsername() + " " + "Action: " + log.getAction() + " " + "Outcome: " + log.getOutcome() + " " + "Details: " + log.getDetails() + " " + "Timestamp: " + log.getTimestamp() );
+
+        System.out.println("AuditLogServiceBean: " +
+                "Username: " + log.getUsername() + " " +
+                "Action: " + log.getAction() + " " +
+                "Outcome: " + log.getOutcome() + " " +
+                "Details: " + log.getDetails() + " " +
+                "Timestamp: " + log.getTimestamp());
     }
 }

@@ -1,28 +1,27 @@
 package lk.nationalbanking.nbs.web.servlet;
 
 import jakarta.ejb.EJB;
-import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lk.nationalbanking.nbs.core.interfaces.AccountService;
+import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Account;
-import lk.nationalbanking.nbs.ejb.service.AccountServiceBean;
-import lk.nationalbanking.nbs.ejb.service.TransactionServiceBean;
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
 
-@WebServlet("/transfer")
+@WebServlet("/user/transfer")
 public class TransferServlet extends HttpServlet {
 
-    @Inject
-    private AccountServiceBean accountService;
+    @EJB
+    private AccountService accountService;
 
-    @Inject
-    private TransactionServiceBean transactionService;
+    @EJB
+    private TransactionService transactionService;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -30,7 +29,7 @@ public class TransferServlet extends HttpServlet {
         String username = request.getUserPrincipal().getName();
         List<Account> accounts = accountService.getAccountsForUser(username);
         request.setAttribute("accounts", accounts);
-        request.getRequestDispatcher("/transfer.jsp").forward(request, response);
+        request.getRequestDispatcher("/user/transfer.jsp").forward(request, response);
     }
 
 
@@ -54,7 +53,7 @@ public class TransferServlet extends HttpServlet {
         String username = request.getUserPrincipal().getName();
         List<Account> accounts = accountService.getAccountsForUser(username);
         request.setAttribute("accounts", accounts);
-        request.getRequestDispatcher("/transfer.jsp").forward(request, response);
+        request.getRequestDispatcher("/user/transfer.jsp").forward(request, response);
     }
 }
 

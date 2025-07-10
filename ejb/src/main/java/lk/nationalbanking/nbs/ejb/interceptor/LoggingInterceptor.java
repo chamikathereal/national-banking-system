@@ -1,12 +1,14 @@
 package lk.nationalbanking.nbs.ejb.interceptor;
 
 import jakarta.annotation.Priority;
+import jakarta.ejb.EJB;
 import jakarta.inject.Inject;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 import jakarta.ejb.SessionContext;
 import jakarta.annotation.Resource;
+import lk.nationalbanking.nbs.core.interfaces.AuditLogService;
 import lk.nationalbanking.nbs.ejb.annotation.Logging;
 import lk.nationalbanking.nbs.ejb.service.AuditLogServiceBean;
 
@@ -15,8 +17,8 @@ import lk.nationalbanking.nbs.ejb.service.AuditLogServiceBean;
 @Priority(Interceptor.Priority.APPLICATION)
 public class LoggingInterceptor {
 
-    @Inject
-    private AuditLogServiceBean auditLogService;
+    @EJB
+    private AuditLogService auditLogService;
 
     @Resource
     private SessionContext sessionContext; // Injects the EJB context for user info

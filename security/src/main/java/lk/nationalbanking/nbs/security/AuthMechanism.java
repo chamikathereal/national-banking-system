@@ -8,7 +8,6 @@ import jakarta.security.enterprise.authentication.mechanism.http.AutoApplySessio
 import jakarta.security.enterprise.authentication.mechanism.http.HttpAuthenticationMechanism;
 import jakarta.security.enterprise.identitystore.CredentialValidationResult;
 import jakarta.security.enterprise.AuthenticationStatus;
-import jakarta.security.enterprise.identitystore.IdentityStore;
 import jakarta.security.enterprise.authentication.mechanism.http.HttpMessageContext;
 
 import jakarta.servlet.http.HttpServletRequest;

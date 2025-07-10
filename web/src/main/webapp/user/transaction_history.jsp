@@ -31,6 +31,6 @@
     </tr>
   </c:forEach>
 </table>
-<a href="accountOverview">Back to Accounts</a>
+<a href="${pageContext.request.contextPath}/account-overview">>Back to Accounts</a>
 </body>
 </html>

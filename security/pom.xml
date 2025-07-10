@@ -28,7 +28,7 @@
         </dependency>
         <dependency>
             <groupId>lk.nationalbanking.nbs</groupId>
-            <artifactId>ejb</artifactId>
+            <artifactId>core</artifactId>
             <version>1.0</version>
         </dependency>
     </dependencies>

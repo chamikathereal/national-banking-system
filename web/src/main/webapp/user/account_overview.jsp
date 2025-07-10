@@ -28,12 +28,12 @@
             <td>${account.status}</td>
             <td>
 <%--                <a href="user/transactionHistory?accountNumber=${account.accountNumber}">View Transactions</a>--%>
-                <a href="${pageContext.request.contextPath}/user/transactionHistory?accountNumber=${account.accountNumber}">View Transactions</a>
+                <a href="${pageContext.request.contextPath}/user/transaction-history?accountNumber=${account.accountNumber}">View Transactions</a>
 
             </td>
         </tr>
     </c:forEach>
 </table>
-<a href="transfer.jsp">Make a Transfer</a>
+<a href="${pageContext.request.contextPath}/user/transfer">Make a Transfer</a>
 </body>
 </html>

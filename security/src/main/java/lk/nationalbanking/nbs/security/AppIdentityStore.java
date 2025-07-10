@@ -1,19 +1,19 @@
 package lk.nationalbanking.nbs.security;
 
+import jakarta.ejb.EJB;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 import jakarta.security.enterprise.credential.UsernamePasswordCredential;
 import jakarta.security.enterprise.identitystore.CredentialValidationResult;
 import jakarta.security.enterprise.identitystore.IdentityStore;
-import lk.nationalbanking.nbs.ejb.service.UserServiceBean;
+import lk.nationalbanking.nbs.core.interfaces.UserService;
 
 import java.util.Set;
 
 @ApplicationScoped
 public class AppIdentityStore implements IdentityStore {
 
-    @Inject
-    private UserServiceBean userService; // EJB for user validation
+    @EJB // EJB for user validation
+    private UserService userService;
 
     @Override
     public CredentialValidationResult validate(jakarta.security.enterprise.credential.Credential credential) {
@@ -22,6 +22,8 @@ public class AppIdentityStore implements IdentityStore {
             // Validate credentials via the UserServiceBean (checks DB)
             if (userService.validate(upc.getCaller(), upc.getPasswordAsString())) {
                 Set<String> roles = userService.getRoles(upc.getCaller());
+                System.out.println("Roles assigned to user: " + roles);
+
                 return new CredentialValidationResult(upc.getCaller(), roles);
             }
         }
