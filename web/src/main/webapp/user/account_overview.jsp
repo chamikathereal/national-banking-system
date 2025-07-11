@@ -1,10 +1,3 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: ASUS
-  Date: 7/10/2025
-  Time: 2:13 AM
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
@@ -13,7 +6,7 @@
 </head>
 <body>
 <h2>Your Accounts</h2>
-<table>
+<table border="1">
     <tr>
         <th>Account Number</th>
         <th>Balance</th>

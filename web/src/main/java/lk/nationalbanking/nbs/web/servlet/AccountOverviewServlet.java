@@ -22,9 +22,7 @@ public class AccountOverviewServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String username = request.getUserPrincipal().getName();
         List<Account> accounts = accountService.getAccountsForUser(username);
-        System.out.println("Current user: " + username);
         request.setAttribute("accounts", accounts);
-        System.out.println("Accounts found: " + accounts.size());
         request.getRequestDispatcher("/user/account_overview.jsp").forward(request, response);
     }
 }

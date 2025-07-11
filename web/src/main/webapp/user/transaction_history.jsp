@@ -1,10 +1,3 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: ASUS
-  Date: 7/10/2025
-  Time: 2:13 AM
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
@@ -31,6 +24,6 @@
     </tr>
   </c:forEach>
 </table>
-<a href="${pageContext.request.contextPath}/account-overview">>Back to Accounts</a>
+<a href="${pageContext.request.contextPath}/user/account-overview">Back to Accounts</a>
 </body>
 </html>

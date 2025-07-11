@@ -1,10 +1,3 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: ASUS
-  Date: 7/10/2025
-  Time: 2:14 AM
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
@@ -13,7 +6,7 @@
 </head>
 <body>
     <h2>Transfer Funds</h2>
-    <form method="post" action="transfer">
+    <form method="post" action="${pageContext.request.contextPath}/user/transfer">
         <label for="fromAccount">From Account:</label>
         <select id="fromAccount" name="fromAccount">
             <c:forEach var="account" items="${accounts}">
@@ -32,7 +25,7 @@
 
         <input type="submit" value="Transfer"/>
     </form>
-    <a href="${pageContext.request.contextPath}/account-overview">Back to Accounts</a>
+    <a href="${pageContext.request.contextPath}/user/account-overview">Back to Accounts</a>
     <c:if test="${not empty error}">
         <p style="color:red;">${error}</p>
     </c:if>

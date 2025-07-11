@@ -2,18 +2,23 @@ package lk.nationalbanking.nbs.ejb.service;
 
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.Stateless;
+import jakarta.ejb.TransactionAttribute;
+import jakarta.ejb.TransactionAttributeType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.Transaction;
+import lk.nationalbanking.nbs.core.util.AuditContext;
+import lk.nationalbanking.nbs.ejb.annotation.Audit;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Stateless
+@Audit
 public class TransactionServiceBean implements TransactionService {
 
     @PersistenceContext
@@ -21,7 +26,7 @@ public class TransactionServiceBean implements TransactionService {
 
     @Override
     @RolesAllowed("CUSTOMER")
-    @Transactional
+    @TransactionAttribute(TransactionAttributeType.REQUIRED)
     public void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception {
         Account from = em.createQuery("SELECT a FROM Account a WHERE a.accountNumber = :accNum", Account.class)
                 .setParameter("accNum", fromAccountNumber)
@@ -42,6 +47,11 @@ public class TransactionServiceBean implements TransactionService {
 
         em.merge(from);
         em.merge(to);
+
+        // Set dynamic audit details
+        String detail = String.format("LKR %.2f successfully transferred to %s from %s",
+                amount, toAccountNumber, fromAccountNumber);
+        AuditContext.setDetails(detail);
     }
 
     @Override
