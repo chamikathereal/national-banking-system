@@ -8,15 +8,16 @@ public class TransferDetails implements Serializable {
     private String toAccount;
     private BigDecimal amount;
     private String description;
+    private String schedulerUsername; // NEW
 
-    public TransferDetails() {
-    }
+    public TransferDetails() {}
 
-    public TransferDetails(String fromAccount, String toAccount, BigDecimal amount, String description) {
+    public TransferDetails(String fromAccount, String toAccount, BigDecimal amount, String description, String schedulerUsername) {
         this.fromAccount = fromAccount;
         this.toAccount = toAccount;
         this.amount = amount;
         this.description = description;
+        this.schedulerUsername = schedulerUsername;
     }
 
     public String getFromAccount() {
@@ -49,5 +50,13 @@ public class TransferDetails implements Serializable {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getSchedulerUsername() {
+        return schedulerUsername;
+    }
+
+    public void setSchedulerUsername(String schedulerUsername) {
+        this.schedulerUsername = schedulerUsername;
     }
 }

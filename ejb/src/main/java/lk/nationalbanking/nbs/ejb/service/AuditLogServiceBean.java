@@ -3,6 +3,7 @@ package lk.nationalbanking.nbs.ejb.service;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import lk.nationalbanking.nbs.core.enums.AuditAction;
 import lk.nationalbanking.nbs.core.interfaces.AuditLogService;
 import lk.nationalbanking.nbs.core.model.AuditLog;
 
@@ -15,10 +16,10 @@ public class AuditLogServiceBean implements AuditLogService {
     private EntityManager em;
 
     @Override
-    public void log(String username, String action, String outcome, String details, LocalDateTime timestamp) {
+    public void log(String username, AuditAction action, String outcome, String details, LocalDateTime timestamp) {
         AuditLog log = new AuditLog();
         log.setUsername(username);
-        log.setAction(action);
+        log.setAction(action.getLabel());
         log.setOutcome(outcome);
         log.setDetails(details);
         log.setTimestamp(timestamp);
@@ -32,3 +33,4 @@ public class AuditLogServiceBean implements AuditLogService {
                 "Timestamp: " + log.getTimestamp());
     }
 }
+

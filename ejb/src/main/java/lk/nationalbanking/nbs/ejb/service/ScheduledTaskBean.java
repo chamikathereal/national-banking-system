@@ -24,10 +24,11 @@ public class ScheduledTaskBean implements ScheduledTask {
     private TransactionService transactionService;
 
     @Override
-    public void scheduleTransfer(String fromAccount, String toAccount, BigDecimal amount, String description, Date execTime) {
-        TransferDetails transferDetails = new TransferDetails(fromAccount, toAccount, amount, description);
+    public void scheduleTransfer(String fromAccount, String toAccount, BigDecimal amount, String description, Date execTime, String schedulerUsername) {
+        TransferDetails transferDetails = new TransferDetails(fromAccount, toAccount, amount, description, schedulerUsername);
         TimerConfig config = new TimerConfig(transferDetails, false);
         timerService.createSingleActionTimer(execTime, config);
+
     }
 
     @Override
@@ -35,17 +36,13 @@ public class ScheduledTaskBean implements ScheduledTask {
     public void executeScheduledTransfer(Timer timer) {
         TransferDetails transferDetails = (TransferDetails) timer.getInfo();
         try {
-            transactionService.transferFunds(
-                    transferDetails.getFromAccount(),
-                    transferDetails.getToAccount(),
-                    transferDetails.getAmount(),
-                    transferDetails.getDescription()
-            );
+            transactionService.transferFundsSystem(transferDetails); // ✅ Pass TransferDetails
             System.out.println("Scheduled transfer executed: " + transferDetails);
         } catch (Exception e) {
             System.err.println("Scheduled transfer failed: " + transferDetails + " Error: " + e.getMessage());
         }
     }
+
 
 
 }

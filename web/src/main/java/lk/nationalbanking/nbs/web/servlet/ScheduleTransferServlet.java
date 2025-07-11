@@ -47,7 +47,9 @@ public class ScheduleTransferServlet extends HttpServlet {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm");
             Date execTime = sdf.parse(execTimeStr);
 
-            scheduledTask.scheduleTransfer(fromAccount, toAccount, amount, description, execTime);
+            String schedulerUsername = request.getUserPrincipal().getName();
+            scheduledTask.scheduleTransfer(fromAccount, toAccount, amount, description, execTime, schedulerUsername);
+
             request.setAttribute("message", "Scheduled transfer created successfully!");
         } catch (Exception e) {
             request.setAttribute("error", "Failed to schedule transfer: " + e.getMessage());
@@ -58,4 +60,5 @@ public class ScheduleTransferServlet extends HttpServlet {
         request.setAttribute("accounts", accounts);
         request.getRequestDispatcher("/user/schedule_transfer.jsp").forward(request, response);
     }
+
 }

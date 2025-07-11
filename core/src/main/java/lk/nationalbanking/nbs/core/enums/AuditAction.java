@@ -1,0 +1,19 @@
+package lk.nationalbanking.nbs.core.enums;
+
+public enum AuditAction {
+    MANUAL_TRANSACTION("MANUAL TRANSACTION"),
+    SCHEDULED_TRANSACTION("SCHEDULED TRANSACTION"),
+    LOGIN("LOGIN"),
+    LOGOUT("LOGOUT");
+    // Add more actions as needed
+
+    private final String label;
+
+    AuditAction(String label) {
+        this.label = label;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+}
