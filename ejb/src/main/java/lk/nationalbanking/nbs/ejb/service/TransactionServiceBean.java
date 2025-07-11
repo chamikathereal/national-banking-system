@@ -6,11 +6,11 @@ import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
 import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.Transaction;
 import lk.nationalbanking.nbs.core.util.AuditContext;
+import lk.nationalbanking.nbs.core.util.RoleConstants;
 import lk.nationalbanking.nbs.ejb.annotation.Audit;
 
 import java.math.BigDecimal;
@@ -25,7 +25,7 @@ public class TransactionServiceBean implements TransactionService {
     private EntityManager em;
 
     @Override
-    @RolesAllowed("CUSTOMER")
+    @RolesAllowed(RoleConstants.CUSTOMER)
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
     public void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception {
         Account from = em.createQuery("SELECT a FROM Account a WHERE a.accountNumber = :accNum", Account.class)

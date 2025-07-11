@@ -28,5 +28,6 @@
     </c:forEach>
 </table>
 <a href="${pageContext.request.contextPath}/user/transfer">Make a Transfer</a>
+<a href="${pageContext.request.contextPath}/user/schedule-transfer">Schedule a Transfer</a>
 </body>
 </html>

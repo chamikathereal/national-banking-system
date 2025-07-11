@@ -5,7 +5,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lk.nationalbanking.nbs.security.RoleConstants;
+import lk.nationalbanking.nbs.core.enums.UserRole;
+
 
 import java.io.IOException;
 
@@ -13,12 +14,9 @@ import java.io.IOException;
 public class RoleRedirectorServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        if (request.isUserInRole(RoleConstants.ADMIN)) {
-            response.sendRedirect(request.getContextPath() + "/admin/admin_dashboard.jsp");
-        } else if (request.isUserInRole(RoleConstants.STAFF)) {
-            response.sendRedirect(request.getContextPath() + "/staff_dashboard.jsp");
-        } else if (request.isUserInRole(RoleConstants.CUSTOMER)) {
-            response.sendRedirect(request.getContextPath() + "/user/dashboard.jsp");
+        UserRole role = UserRole.fromRequest(request);
+        if (role != null) {
+            response.sendRedirect(request.getContextPath() + role.getRedirectPath());
         } else {
             response.sendRedirect(request.getContextPath() + "/index.jsp");
         }

@@ -12,7 +12,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lk.nationalbanking.nbs.core.interfaces.AuditLogService;
-import lk.nationalbanking.nbs.security.RoleConstants;
 
 
 import java.io.IOException;
@@ -45,40 +44,26 @@ public class LoginServlet extends HttpServlet {
         System.out.println("Parameters: " + params.getCredential());
         System.out.println("Authentication status: " + status);
 
-        if (securityContext == null) {
-            throw new ServletException("SecurityContext injection failed.");
-        }
-        if (auditLogService == null) {
-            throw new ServletException("AuditLogService injection failed.");
-        }
-
 
         if (status == AuthenticationStatus.SUCCESS) {
             auditLogService.log(username, "LOGIN", "SUCCESS", "User logged in successfully",LocalDateTime.now());
 
             System.out.println("User logged in successfully");
-            System.out.println("Authentication status: " + status);
-
-            System.out.println("RoleConstant: " + request.isUserInRole(RoleConstants.ADMIN));
-
             response.sendRedirect(request.getContextPath() + "/redirector");
-//            return;
+            //return;
 
         } else {
-
             System.out.println("User logged in failed");
-            System.out.println("Authentication status: " + status);
-
             auditLogService.log(username, "LOGIN", "FAILURE", "Invalid credentials", LocalDateTime.now());
             response.sendRedirect(request.getContextPath() + "/login.jsp");
         }
-        // For SEND_CONTINUE or NOT_DONE, do nothing (container will handle)
+
     }
 
-//    @Override
-//    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-//            throws ServletException, IOException {
-//        // Forward GET requests to login.jsp
-//        request.getRequestDispatcher("/login.jsp").forward(request, response);
-//    }
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        // Forward GET requests to login.jsp
+        request.getRequestDispatcher("/login.jsp").forward(request, response);
+    }
 }
