@@ -9,5 +9,6 @@ import java.util.List;
 public interface AccountService {
     List<Account> getAccountsForUser(String username);
     Account getAccountByNumber(String accountNumber);
+    void registerNewUser(String username, String password, String role);
     void createAccount(Account account);
 }

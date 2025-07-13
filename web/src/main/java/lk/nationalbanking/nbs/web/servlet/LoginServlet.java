@@ -54,5 +54,6 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
         // Forward GET requests to login.jsp
         request.getRequestDispatcher("/login.jsp").forward(request, response);
+        System.out.println("doGet is called");
     }
 }

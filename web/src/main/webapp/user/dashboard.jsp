@@ -11,6 +11,7 @@
     <title>Title</title>
 </head>
 <body>
-
+<a href="${pageContext.request.contextPath}/user/account-overview">Account Overview</a>
+<a href="${pageContext.request.contextPath}/logout">Logout</a>
 </body>
 </html>

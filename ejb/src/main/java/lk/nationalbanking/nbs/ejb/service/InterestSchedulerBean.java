@@ -14,9 +14,9 @@ public class InterestSchedulerBean {
     private InterestCalculatorBean interestCalculatorBean;
 
     //Testing
-    //@Schedule(second = "*/5", minute = "*", hour = "*", persistent = false)
-    //@Schedule(second = "0", minute = "*", hour = "*", persistent = false)
-    @Schedule(dayOfMonth = "1", hour = "0", minute = "0", second = "0", persistent = false)
+    //@Schedule(second = "*/5", minute = "*", hour = "*", persistent = true)
+    //@Schedule(second = "0", minute = "*", hour = "*", persistent = true)
+    @Schedule(dayOfMonth = "1", hour = "0", minute = "0", second = "0", persistent = true)
     public void execute() {
         interestCalculatorBean.applyInterestToAllAccounts();
     }

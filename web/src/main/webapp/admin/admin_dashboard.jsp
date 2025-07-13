@@ -8,9 +8,10 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
-    <title>Title</title>
+    <title>Admin</title>
 </head>
 <body>
-
+<a href="${pageContext.request.contextPath}/admin/create-account">Create Account</a>
+<a href="${pageContext.request.contextPath}/logout">Logout</a>
 </body>
 </html>
