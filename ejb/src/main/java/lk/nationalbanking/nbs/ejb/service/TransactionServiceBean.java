@@ -52,6 +52,23 @@ public class TransactionServiceBean implements TransactionService {
         AuditContext.setDetails(detail);
     }
 
+    @Override
+    @PermitAll
+    public void creditInterest(String accountNumber, BigDecimal amount, String description) {
+
+        System.out.println("⏰ Scheduled task triggered! Executing interest calculation...");
+        Account account = em.createQuery("SELECT a FROM Account a WHERE a.accountNumber = :accNum", Account.class)
+                .setParameter("accNum", accountNumber)
+                .getSingleResult();
+
+        account.setBalance(account.getBalance().add(amount));
+        em.persist(new Transaction("INTEREST", account, amount, LocalDateTime.now(), "SUCCESS", description));
+        em.merge(account);
+
+        // Optionally set audit details/context here
+    }
+
+
 
     @Override
     public List<Transaction> getTransactionsForAccount(String accountNumber) {

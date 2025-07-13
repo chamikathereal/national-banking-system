@@ -11,5 +11,6 @@ import java.util.List;
 public interface TransactionService {
     void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception;
     void transferFundsSystem(TransferDetails transferDetails) throws Exception;
+    void creditInterest(String accountNumber, BigDecimal amount, String description);
     List<Transaction> getTransactionsForAccount(String accountNumber);
 }

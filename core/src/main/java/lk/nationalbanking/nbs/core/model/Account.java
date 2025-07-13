@@ -20,6 +20,10 @@ public class Account {
 
     private String status; // ACTIVE, INACTIVE, etc.
 
+    private BigDecimal interestRate; // Annual interest rate (e.g., 0.03 for 3%)
+
+    private String accountType;      // e.g., "SAVINGS", "CURRENT"
+
     public Long getAccountId() {
         return accountId;
     }
@@ -58,5 +62,21 @@ public class Account {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public BigDecimal getInterestRate() {
+        return interestRate;
+    }
+
+    public void setInterestRate(BigDecimal interestRate) {
+        this.interestRate = interestRate;
+    }
+
+    public String getAccountType() {
+        return accountType;
+    }
+
+    public void setAccountType(String accountType) {
+        this.accountType = accountType;
     }
 }
