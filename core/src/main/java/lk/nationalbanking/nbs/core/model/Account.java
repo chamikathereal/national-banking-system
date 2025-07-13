@@ -1,20 +1,20 @@
 package lk.nationalbanking.nbs.core.model;
 
 import jakarta.persistence.*;
+import lk.nationalbanking.nbs.core.enums.AccountType;
+
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "accounts")
 public class Account {
     @Id
+    @Column(name = "account_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long accountId;
 
+    @Column(name = "account_no")
     private String accountNumber;
-
-    @ManyToOne
-    @JoinColumn(name = "username", referencedColumnName = "username")
-    private User user;
 
     private BigDecimal balance;
 
@@ -22,7 +22,13 @@ public class Account {
 
     private BigDecimal interestRate; // Annual interest rate (e.g., 0.03 for 3%)
 
-    private String accountType;      // e.g., "SAVINGS", "CURRENT"
+    @Enumerated(EnumType.STRING) // e.g., "SAVINGS", "CURRENT"
+    @Column(name = "account_type")
+    private AccountType accountType;
+
+    @ManyToOne
+    @JoinColumn(name = "username", referencedColumnName = "username")
+    private User user;
 
     public Long getAccountId() {
         return accountId;
@@ -38,14 +44,6 @@ public class Account {
 
     public void setAccountNumber(String accountNumber) {
         this.accountNumber = accountNumber;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
     }
 
     public BigDecimal getBalance() {
@@ -72,11 +70,19 @@ public class Account {
         this.interestRate = interestRate;
     }
 
-    public String getAccountType() {
+    public AccountType getAccountType() {
         return accountType;
     }
 
-    public void setAccountType(String accountType) {
+    public void setAccountType(AccountType accountType) {
         this.accountType = accountType;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

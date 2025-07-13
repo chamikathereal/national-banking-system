@@ -1,6 +1,8 @@
 package lk.nationalbanking.nbs.ejb.service;
 
 import jakarta.ejb.Stateless;
+import jakarta.ejb.TransactionAttribute;
+import jakarta.ejb.TransactionAttributeType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import lk.nationalbanking.nbs.core.enums.AuditAction;
@@ -16,6 +18,7 @@ public class AuditLogServiceBean implements AuditLogService {
     private EntityManager em;
 
     @Override
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
     public void log(String username, AuditAction action, String outcome, String details, LocalDateTime timestamp) {
         AuditLog log = new AuditLog();
         log.setUsername(username);

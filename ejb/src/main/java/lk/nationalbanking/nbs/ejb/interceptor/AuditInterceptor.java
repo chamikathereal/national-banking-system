@@ -31,32 +31,50 @@ public class AuditInterceptor {
         System.out.println("AuditInterceptor is called");
         AuditAction auditAction = null;
         String username = null;
-        boolean isScheduled = false;
 
         for (Object param : ic.getParameters()) {
             if (param instanceof TransferDetails) {
                 TransferDetails details = (TransferDetails) param;
                 if (details.getSchedulerUsername() != null) {
-                    isScheduled = true;
-                    username = details.getSchedulerUsername(); // ✅ Now this line will run
-                    break;
+                    username = details.getSchedulerUsername();
                 }
             }
         }
 
-        if (isScheduled) {
-            auditAction = AuditAction.SCHEDULED_TRANSACTION;
-        } else if ("transferFunds".equals(ic.getMethod().getName())) {
-            auditAction = AuditAction.MANUAL_TRANSACTION;
-            username = securityContext.getCallerPrincipal() != null ? securityContext.getCallerPrincipal().getName() : "ANONYMOUS";
-        } else if ("login".equalsIgnoreCase(ic.getMethod().getName())) {
-            auditAction = AuditAction.LOGIN;
-            username = securityContext.getCallerPrincipal() != null ? securityContext.getCallerPrincipal().getName() : "ANONYMOUS";
-        } else if ("logout".equalsIgnoreCase(ic.getMethod().getName())) {
-            auditAction = AuditAction.LOGOUT;
-            username = securityContext.getCallerPrincipal() != null ? securityContext.getCallerPrincipal().getName() : "ANONYMOUS";
-        } else {
-            return ic.proceed();
+        String methodName = ic.getMethod().getName();
+
+        switch (methodName) {
+            case "transferFunds":
+                auditAction = AuditAction.MANUAL_TRANSACTION;
+                if (username == null)
+                    username = securityContext.getCallerPrincipal() != null
+                            ? securityContext.getCallerPrincipal().getName() : "ANONYMOUS";
+                break;
+
+            case "transferFundsSystem":
+                auditAction = AuditAction.SCHEDULED_TRANSACTION;
+                break;
+
+            case "creditInterest":
+                auditAction = AuditAction.INTEREST_CREDIT;
+                break;
+
+            case "login":
+                auditAction = AuditAction.LOGIN;
+                if (username == null)
+                    username = securityContext.getCallerPrincipal() != null
+                            ? securityContext.getCallerPrincipal().getName() : "ANONYMOUS";
+                break;
+
+            case "logout":
+                auditAction = AuditAction.LOGOUT;
+                if (username == null)
+                    username = securityContext.getCallerPrincipal() != null
+                            ? securityContext.getCallerPrincipal().getName() : "ANONYMOUS";
+                break;
+
+            default:
+                return ic.proceed(); // skip audit for other methods
         }
 
         LocalDateTime timestamp = LocalDateTime.now();
@@ -74,4 +92,5 @@ public class AuditInterceptor {
             AuditContext.clear();
         }
     }
+
 }

@@ -1,3 +1,5 @@
+package lk.nationalbanking.nbs.ejb.service;
+
 import jakarta.ejb.Singleton;
 import jakarta.ejb.Startup;
 import jakarta.ejb.Schedule;
@@ -11,8 +13,11 @@ public class InterestSchedulerBean {
     @EJB
     private InterestCalculatorBean interestCalculatorBean;
 
-    @Schedule(second = "*/5", minute = "*", hour = "*", persistent = false)
+    //Testing
+    //@Schedule(second = "*/5", minute = "*", hour = "*", persistent = false)
+    //@Schedule(second = "0", minute = "*", hour = "*", persistent = false)
+    @Schedule(dayOfMonth = "1", hour = "0", minute = "0", second = "0", persistent = false)
     public void execute() {
-        //interestCalculatorBean.applyInterestToAllAccounts();
+        interestCalculatorBean.applyInterestToAllAccounts();
     }
 }

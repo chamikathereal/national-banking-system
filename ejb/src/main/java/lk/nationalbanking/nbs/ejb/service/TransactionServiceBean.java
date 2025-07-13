@@ -54,21 +54,23 @@ public class TransactionServiceBean implements TransactionService {
 
     @Override
     @PermitAll
-    public void creditInterest(String accountNumber, BigDecimal amount, String description) {
-
+    @Audit
+    public void creditInterest(TransferDetails transferDetails) {
         System.out.println("⏰ Scheduled task triggered! Executing interest calculation...");
         Account account = em.createQuery("SELECT a FROM Account a WHERE a.accountNumber = :accNum", Account.class)
-                .setParameter("accNum", accountNumber)
+                .setParameter("accNum", transferDetails.getToAccount())
                 .getSingleResult();
 
+        BigDecimal amount = transferDetails.getAmount();
+
         account.setBalance(account.getBalance().add(amount));
-        em.persist(new Transaction("INTEREST", account, amount, LocalDateTime.now(), "SUCCESS", description));
+        em.persist(new Transaction("INTEREST", account, amount, LocalDateTime.now(), "SUCCESS", transferDetails.getDescription()));
         em.merge(account);
 
-        // Optionally set audit details/context here
+        // ✅ Add audit details per user
+        String detail = String.format("LKR %.2f interest credited to account %s", amount, transferDetails.getToAccount());
+        AuditContext.setDetails(detail);
     }
-
-
 
     @Override
     public List<Transaction> getTransactionsForAccount(String accountNumber) {
@@ -80,12 +82,16 @@ public class TransactionServiceBean implements TransactionService {
     }
 
     private void performTransfer(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception {
-        Account from = em.createQuery("SELECT a FROM Account a WHERE a.accountNumber = :accNum", Account.class)
-                .setParameter("accNum", fromAccountNumber)
-                .getSingleResult();
-        Account to = em.createQuery("SELECT a FROM Account a WHERE a.accountNumber = :accNum", Account.class)
-                .setParameter("accNum", toAccountNumber)
-                .getSingleResult();
+        // Load both accounts in consistent order to prevent deadlock
+        List<Account> accounts = em.createQuery(
+                        "SELECT a FROM Account a WHERE a.accountNumber IN (:a1, :a2) ORDER BY a.accountNumber",
+                        Account.class)
+                .setParameter("a1", fromAccountNumber)
+                .setParameter("a2", toAccountNumber)
+                .getResultList();
+
+        Account from = accounts.get(0).getAccountNumber().equals(fromAccountNumber) ? accounts.get(0) : accounts.get(1);
+        Account to = accounts.get(0).getAccountNumber().equals(fromAccountNumber) ? accounts.get(1) : accounts.get(0);
 
         if (from.getBalance().compareTo(amount) < 0) {
             throw new Exception("Insufficient funds");
@@ -100,8 +106,8 @@ public class TransactionServiceBean implements TransactionService {
         em.merge(from);
         em.merge(to);
 
-        String detail = String.format("LKR %.2f successfully transferred to %s from %s",
-                amount, toAccountNumber, fromAccountNumber);
+        String detail = String.format("LKR %.2f successfully transferred to %s from %s", amount, toAccountNumber, fromAccountNumber);
         AuditContext.setDetails(detail);
     }
+
 }
