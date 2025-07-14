@@ -1,10 +1,12 @@
 package lk.nationalbanking.nbs.core.enums;
 
 public enum AuditAction {
+    LOGIN("LOGIN"),
     MANUAL_TRANSACTION("MANUAL TRANSACTION"),
     SCHEDULED_TRANSACTION("SCHEDULED TRANSACTION"),
     INTEREST_CREDIT("INTEREST CREDIT"),
-    LOGIN("LOGIN"),
+    ACCOUNT_CREATED("ACCOUNT CREATED"),               // ✅ UPDATED PART
+    USER_REGISTERED("USER REGISTERED"),
     LOGOUT("LOGOUT");
     // Add more actions as needed
 

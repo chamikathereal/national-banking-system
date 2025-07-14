@@ -7,8 +7,19 @@
 <body>
 <h2>Create New Bank Account</h2>
 <form method="post" action="${pageContext.request.contextPath}/admin/create-account">
+
+    <label for="firstName">First Name:</label><br/>
+    <input type="text" id="firstName" name="firstName" required/><br/><br/>
+
+    <label for="lastName">Last Name:</label><br/>
+    <input type="text" id="lastName" name="lastName" required/><br/><br/>
+
+    <label for="lastName">Mobile Number:</label><br/>
+    <input type="number" id="mobileNumber" name="mobileNumber" required/><br/><br/>
+
     <label for="accountNumber">Account Number:</label><br/>
-    <input type="text" id="accountNumber" name="accountNumber" required/><br/><br/>
+    <input type="text" id="accountNumber" name="accountNumber"
+           value="${nextAccountNumber}" readonly/><br/><br/> <!-- ✅ UPDATED -->
 
     <label for="balance">Initial Balance:</label><br/>
     <input type="number" step="0.01" id="balance" name="balance" required/><br/><br/>

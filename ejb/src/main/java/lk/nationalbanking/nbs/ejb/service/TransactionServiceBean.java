@@ -20,7 +20,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Stateless
-@Audit
 public class TransactionServiceBean implements TransactionService {
 
     @PersistenceContext
@@ -29,13 +28,16 @@ public class TransactionServiceBean implements TransactionService {
     @Override
     @RolesAllowed(RoleConstants.CUSTOMER)
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
+    @Audit
     public void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception {
         performTransfer(fromAccountNumber, toAccountNumber, amount, description);
     }
 
+
     @Override
     @PermitAll
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
+    @Audit
     public void transferFundsSystem(TransferDetails transferDetails) throws Exception {
         performTransfer(
                 transferDetails.getFromAccount(),

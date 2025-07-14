@@ -9,6 +9,7 @@ import jakarta.interceptor.InvocationContext;
 import jakarta.security.enterprise.SecurityContext;
 import lk.nationalbanking.nbs.core.enums.AuditAction;
 import lk.nationalbanking.nbs.core.interfaces.AuditLogService;
+import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.TransferDetails;
 import lk.nationalbanking.nbs.core.util.AuditContext;
 import lk.nationalbanking.nbs.ejb.annotation.Audit;
@@ -73,8 +74,33 @@ public class AuditInterceptor {
                             ? securityContext.getCallerPrincipal().getName() : "ANONYMOUS";
                 break;
 
+            // ✅ NEW: Add support for user and account creation
+            case "getOrCreateUser":
+                auditAction = AuditAction.USER_REGISTERED;
+                if (ic.getParameters().length > 0 && ic.getParameters()[0] instanceof String) {
+                    username = (String) ic.getParameters()[0];
+                }
+                break;
+            case "createAccount":
+                auditAction = AuditAction.ACCOUNT_CREATED;
+                if (ic.getParameters().length > 0 && ic.getParameters()[0] instanceof Account) {
+                    Account acc = (Account) ic.getParameters()[0];
+                    if (acc.getUser() != null) {
+                        username = acc.getUser().getUsername();
+                    }
+                }
+                break;
+
             default:
                 return ic.proceed(); // skip audit for other methods
+        }
+
+        // ✅ Default fallback username
+        if (username == null && securityContext.getCallerPrincipal() != null) {
+            username = securityContext.getCallerPrincipal().getName();
+        }
+        if (username == null) {
+            username = "ANONYMOUS";
         }
 
         LocalDateTime timestamp = LocalDateTime.now();
