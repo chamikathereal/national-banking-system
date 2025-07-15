@@ -9,8 +9,10 @@ import java.util.List;
 @Remote
 public interface AccountService {
     List<Account> getAccountsForUser(String username);
+    User getUserByUsername(String username);
     Account getAccountByNumber(String accountNumber);
-    User getOrCreateUser(String username, String defaultPassword, String role, String firstName, String lastName, String mobileNumber);
+    User getOrCreateUser(String username, String defaultPassword, String role, String firstName, String lastName, String mobileNumber, String accountNumber);
     String getNextAccountNumber();
     void createAccount(Account account);
+    void updateUserProfile(String username, String mobileNumber, String password);
 }

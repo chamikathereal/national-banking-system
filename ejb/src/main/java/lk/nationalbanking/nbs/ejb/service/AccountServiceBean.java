@@ -7,8 +7,10 @@ import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import lk.nationalbanking.nbs.core.enums.AccountType;
 import lk.nationalbanking.nbs.core.interfaces.AccountService;
+import lk.nationalbanking.nbs.core.mail.LoginDetailsMail;
 import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.User;
+import lk.nationalbanking.nbs.core.provider.MailServiceProvider;
 import lk.nationalbanking.nbs.core.util.AuditContext;
 import lk.nationalbanking.nbs.ejb.annotation.Audit;
 
@@ -28,6 +30,14 @@ public class AccountServiceBean implements AccountService {
         return em.createQuery("SELECT a FROM Account a WHERE a.user.username = :username", Account.class)
                 .setParameter("username", username)
                 .getResultList();
+    }
+
+    @Override
+    @RolesAllowed({"CUSTOMER", "ADMIN"})
+    public User getUserByUsername(String username) {
+        return em.createQuery("SELECT u FROM User u WHERE u.username = :username", User.class)
+                .setParameter("username", username)
+                .getSingleResult();
     }
 
     @Override
@@ -60,7 +70,7 @@ public class AccountServiceBean implements AccountService {
     @Override
     @RolesAllowed("ADMIN")
     @Audit
-    public User getOrCreateUser(String username, String defaultPassword, String role, String firstName, String lastName, String mobileNumber) {
+    public User getOrCreateUser(String username, String defaultPassword, String role, String firstName, String lastName, String mobileNumber,String accountNumber) {
         try {
             return em.createQuery("SELECT u FROM User u WHERE u.username = :username", User.class)
                     .setParameter("username", username)
@@ -76,6 +86,13 @@ public class AccountServiceBean implements AccountService {
             Set<String> roles = new HashSet<>();
             roles.add(role);
             user.setRoles(roles);
+
+            Account account = new Account();
+            String accountNu = account.getAccountNumber();
+            System.out.println("accountNu = " + accountNu);
+
+            LoginDetailsMail mail = new LoginDetailsMail(username, firstName,lastName,accountNumber,defaultPassword);
+            MailServiceProvider.getInstance().sendMail(mail);
 
             em.persist(user);
 
@@ -111,5 +128,19 @@ public class AccountServiceBean implements AccountService {
         }
 
         AuditContext.setDetails(details.toString());
+    }
+
+    @Override
+    @RolesAllowed({"CUSTOMER", "ADMIN"})
+    @Audit
+    public void updateUserProfile(String username, String mobileNumber, String password) {
+        User user = getUserByUsername(username);
+        user.setMobileNumber(mobileNumber);
+        user.setPassword(password);
+        em.merge(user);
+
+        // ✅ Add audit log details
+        String details = String.format("User (%s) updated their profile: mobile or password.", username);
+        AuditContext.setDetails(details);
     }
 }

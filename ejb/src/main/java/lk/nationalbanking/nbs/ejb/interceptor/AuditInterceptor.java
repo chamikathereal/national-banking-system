@@ -74,13 +74,13 @@ public class AuditInterceptor {
                             ? securityContext.getCallerPrincipal().getName() : "ANONYMOUS";
                 break;
 
-            // ✅ NEW: Add support for user and account creation
             case "getOrCreateUser":
                 auditAction = AuditAction.USER_REGISTERED;
                 if (ic.getParameters().length > 0 && ic.getParameters()[0] instanceof String) {
                     username = (String) ic.getParameters()[0];
                 }
                 break;
+
             case "createAccount":
                 auditAction = AuditAction.ACCOUNT_CREATED;
                 if (ic.getParameters().length > 0 && ic.getParameters()[0] instanceof Account) {
@@ -88,6 +88,13 @@ public class AuditInterceptor {
                     if (acc.getUser() != null) {
                         username = acc.getUser().getUsername();
                     }
+                }
+                break;
+
+            case "updateUserProfile": // ✅ NEW
+                auditAction = AuditAction.PROFILE_UPDATED;
+                if (ic.getParameters().length > 0 && ic.getParameters()[0] instanceof String) {
+                    username = (String) ic.getParameters()[0];
                 }
                 break;
 

@@ -1,20 +1,19 @@
 package lk.nationalbanking.nbs.web.servlet;
 
 import jakarta.ejb.EJB;
-import jakarta.persistence.NoResultException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import lk.nationalbanking.nbs.core.enums.AccountType;
 import lk.nationalbanking.nbs.core.interfaces.AccountService;
-import lk.nationalbanking.nbs.core.mail.VerificationMail;
+import lk.nationalbanking.nbs.core.mail.LoginDetailsMail;
 import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.User;
 import lk.nationalbanking.nbs.core.provider.MailServiceProvider;
 
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.List;
+import java.util.UUID;
 
 @WebServlet("/admin/create-account")
 public class CreateAccountServlet extends HttpServlet {
@@ -43,8 +42,11 @@ public class CreateAccountServlet extends HttpServlet {
             String username = request.getParameter("username");
             String role = request.getParameter("role");
 
+            UUID uuid = UUID.randomUUID();
+            System.out.println("Random UUID: " + uuid);
+
             // ✅ Get or create the user
-            User user = accountService.getOrCreateUser(username, "123", role, firstName, lastName, mobileNumber);
+            User user = accountService.getOrCreateUser(username, String.valueOf(uuid), role, firstName, lastName, mobileNumber,accountNumber);
 
             // ✅ Check if the account number already exists
             Account existingAccount = accountService.getAccountByNumber(accountNumber);
@@ -60,8 +62,6 @@ public class CreateAccountServlet extends HttpServlet {
                 account.setUser(user);
 
                 accountService.createAccount(account);
-                VerificationMail mail = new VerificationMail(username, firstName,lastName,accountNumber,"123");
-                MailServiceProvider.getInstance().sendMail(mail);
                 request.setAttribute("message", "✅ Account created successfully!");
 
             }

@@ -7,6 +7,7 @@ public enum AuditAction {
     INTEREST_CREDIT("INTEREST CREDIT"),
     ACCOUNT_CREATED("ACCOUNT CREATED"),               // ✅ UPDATED PART
     USER_REGISTERED("USER REGISTERED"),
+    PROFILE_UPDATED("PROFILE UPDATED"),
     LOGOUT("LOGOUT");
     // Add more actions as needed
 

@@ -29,5 +29,10 @@
 </table>
 <a href="${pageContext.request.contextPath}/user/transfer">Make a Transfer</a>
 <a href="${pageContext.request.contextPath}/user/schedule-transfer">Schedule a Transfer</a>
+
+<!-- ✅ UPDATED PART: Add single Edit Profile button -->
+<br/><br/>
+<a href="${pageContext.request.contextPath}/user/edit-profile">Edit Profile</a>
+
 </body>
 </html>
