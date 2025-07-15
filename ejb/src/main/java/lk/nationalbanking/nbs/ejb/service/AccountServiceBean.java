@@ -14,6 +14,7 @@ import lk.nationalbanking.nbs.core.provider.MailServiceProvider;
 import lk.nationalbanking.nbs.core.util.AuditContext;
 import lk.nationalbanking.nbs.ejb.annotation.Audit;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -143,4 +144,39 @@ public class AccountServiceBean implements AccountService {
         String details = String.format("User (%s) updated their profile: mobile or password.", username);
         AuditContext.setDetails(details);
     }
+
+    @Override
+    @RolesAllowed("ADMIN")
+    public List<User> getAllUsersWithAccounts() {
+        return em.createQuery(
+                "SELECT DISTINCT u FROM User u LEFT JOIN FETCH u.accounts LEFT JOIN FETCH u.roles", User.class
+        ).getResultList();
+    }
+
+    @Override
+    @RolesAllowed("ADMIN")
+    @Audit
+    public void adminUpdateUserAccount(String accountNumber, String username, String firstName, String lastName,
+                                       String mobileNumber, String status, String accountType, BigDecimal interestRate) {
+
+        User user = em.find(User.class, username);
+        Account account = getAccountByNumber(accountNumber);
+
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setMobileNumber(mobileNumber);
+
+        account.setStatus(status);
+        account.setAccountType(AccountType.valueOf(accountType));
+        account.setInterestRate(interestRate);
+
+        em.merge(user);
+        em.merge(account);
+
+        String details = String.format("Admin updated account %s for user %s (%s %s).",
+                accountNumber, username, firstName, lastName);
+        AuditContext.setDetails(details);
+    }
+
+
 }

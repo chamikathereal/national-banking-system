@@ -12,6 +12,7 @@
 </head>
 <body>
 <a href="${pageContext.request.contextPath}/admin/create-account">Create Account</a>
+<a href="${pageContext.request.contextPath}/admin/user-accounts">Users Accounts</a>
 <a href="${pageContext.request.contextPath}/logout">Logout</a>
 </body>
 </html>

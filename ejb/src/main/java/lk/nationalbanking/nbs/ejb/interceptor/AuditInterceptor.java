@@ -98,6 +98,13 @@ public class AuditInterceptor {
                 }
                 break;
 
+            case "adminUpdateUserAccount":
+                auditAction = AuditAction.ADMIN_EDIT;
+                if (ic.getParameters().length > 1 && ic.getParameters()[1] instanceof String) {
+                    username = (String) ic.getParameters()[1];
+                }
+                break;
+
             default:
                 return ic.proceed(); // skip audit for other methods
         }
