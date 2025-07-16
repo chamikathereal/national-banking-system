@@ -23,7 +23,6 @@ public class InterestCalculatorBean {
     private TransactionService transactionService;
 
     public void applyInterestToAllAccounts() {
-        //System.out.println("Applying interest to all accounts");
         List<Account> accounts = em.createQuery(
                         "SELECT a FROM Account a WHERE a.accountType = :type", Account.class)
                 .setParameter("type", AccountType.SAVINGS)
@@ -39,7 +38,7 @@ public class InterestCalculatorBean {
                 details.setToAccount(account.getAccountNumber());
                 details.setAmount(interest);
                 details.setDescription("Monthly interest credit");
-                details.setSchedulerUsername(account.getUser().getUsername()); // important for audit
+                details.setSchedulerUsername(account.getUser().getUsername());
                 transactionService.creditInterest(details);
 
                 System.out.println("From account " + account.getAccountNumber() + " to account " + account.getAccountNumber() + " with interest " + interest +
@@ -50,7 +49,6 @@ public class InterestCalculatorBean {
     }
 
     private BigDecimal calculateInterest(Account account) {
-        // Example: monthly interest
         BigDecimal rate = account.getInterestRate();
         BigDecimal monthlyRate = rate.divide(BigDecimal.valueOf(12), MathContext.DECIMAL128);
         return account.getBalance().multiply(monthlyRate).setScale(2, RoundingMode.HALF_UP);

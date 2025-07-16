@@ -10,7 +10,6 @@ public enum AuditAction {
     PROFILE_UPDATED("PROFILE UPDATED"),
     ADMIN_EDIT("ADMIN EDIT"),
     LOGOUT("LOGOUT");
-    // Add more actions as needed
 
     private final String label;
 

@@ -46,7 +46,6 @@ public class TransactionServiceBean implements TransactionService {
                 transferDetails.getDescription()
         );
 
-        // Set details for auditing
         String detail = String.format("LKR %.2f successfully transferred to %s from %s",
                 transferDetails.getAmount(),
                 transferDetails.getToAccount(),
@@ -58,7 +57,7 @@ public class TransactionServiceBean implements TransactionService {
     @PermitAll
     @Audit
     public void creditInterest(TransferDetails transferDetails) {
-        System.out.println("⏰ Scheduled task triggered! Executing interest calculation...");
+        System.out.println("Scheduled task triggered! Executing interest calculation...");
         Account account = em.createQuery("SELECT a FROM Account a WHERE a.accountNumber = :accNum", Account.class)
                 .setParameter("accNum", transferDetails.getToAccount())
                 .getSingleResult();
@@ -69,7 +68,6 @@ public class TransactionServiceBean implements TransactionService {
         em.persist(new Transaction("INTEREST", account, amount, LocalDateTime.now(), "SUCCESS", transferDetails.getDescription()));
         em.merge(account);
 
-        // ✅ Add audit details per user
         String detail = String.format("LKR %.2f interest credited to account %s", amount, transferDetails.getToAccount());
         AuditContext.setDetails(detail);
     }
@@ -84,7 +82,6 @@ public class TransactionServiceBean implements TransactionService {
     }
 
     private void performTransfer(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception {
-        // Load both accounts in consistent order to prevent deadlock
         List<Account> accounts = em.createQuery(
                         "SELECT a FROM Account a WHERE a.accountNumber IN (:a1, :a2) ORDER BY a.accountNumber",
                         Account.class)

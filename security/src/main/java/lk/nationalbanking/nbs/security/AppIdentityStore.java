@@ -12,14 +12,13 @@ import java.util.Set;
 @ApplicationScoped
 public class AppIdentityStore implements IdentityStore {
 
-    @EJB // EJB for user validation
+    @EJB
     private UserService userService;
 
     @Override
     public CredentialValidationResult validate(jakarta.security.enterprise.credential.Credential credential) {
         if (credential instanceof UsernamePasswordCredential) {
             UsernamePasswordCredential upc = (UsernamePasswordCredential) credential;
-            // Validate credentials via the UserServiceBean (checks DB)
             if (userService.validate(upc.getCaller(), upc.getPasswordAsString())) {
                 Set<String> roles = userService.getRoles(upc.getCaller());
                 System.out.println("Roles assigned to user: " + roles);

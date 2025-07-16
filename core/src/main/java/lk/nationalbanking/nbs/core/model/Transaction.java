@@ -3,6 +3,7 @@ package lk.nationalbanking.nbs.core.model;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @Entity
 @Table(name = "transactions")
@@ -11,7 +12,7 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String type; // DEPOSIT, WITHDRAWAL, TRANSFER
+    private String type;
 
     @ManyToOne
     @JoinColumn(name = "account_id")
@@ -21,12 +22,11 @@ public class Transaction {
 
     private LocalDateTime timestamp;
 
-    private String status; // SUCCESS, FAILED, PENDING
+    private String status;
 
     private String description;
 
-
-    public Transaction() {} // JPA requires a default constructor
+    public Transaction() {}
 
     public Transaction(String type, Account account, BigDecimal amount, LocalDateTime timestamp, String status, String description) {
         this.type = type;
@@ -36,7 +36,6 @@ public class Transaction {
         this.status = status;
         this.description = description;
     }
-
     public Long getId() {
         return id;
     }
@@ -91,5 +90,10 @@ public class Transaction {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getFormattedTimestamp() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MMM-dd hh:mm a");
+        return timestamp.format(formatter);
     }
 }

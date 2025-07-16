@@ -18,7 +18,7 @@ public class EditProfileServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String username = request.getUserPrincipal().getName();
-        User user = accountService.getUserByUsername(username); // ✅ UPDATED PART
+        User user = accountService.getUserByUsername(username);
         request.setAttribute("user", user);
         request.getRequestDispatcher("/user/edit_profile.jsp").forward(request, response);
     }
@@ -34,7 +34,7 @@ public class EditProfileServlet extends HttpServlet {
             request.setAttribute("error", "❌ Passwords do not match.");
         } else {
             try {
-                accountService.updateUserProfile(username, mobileNumber, password); // ✅ UPDATED PART
+                accountService.updateUserProfile(username, mobileNumber, password);
                 request.setAttribute("message", "✅ Profile updated successfully.");
             } catch (Exception e) {
                 request.setAttribute("error", "❌ Failed to update profile: " + e.getMessage());

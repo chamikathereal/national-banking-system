@@ -23,8 +23,8 @@ public class CreateAccountServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String nextAccountNumber = accountService.getNextAccountNumber(); // ✅ NEW
-        request.setAttribute("nextAccountNumber", nextAccountNumber);     // ✅ NEW
+        String nextAccountNumber = accountService.getNextAccountNumber();
+        request.setAttribute("nextAccountNumber", nextAccountNumber);
         request.getRequestDispatcher("/admin/create_account.jsp").forward(request, response);
     }
 
@@ -45,10 +45,8 @@ public class CreateAccountServlet extends HttpServlet {
             UUID uuid = UUID.randomUUID();
             System.out.println("Random UUID: " + uuid);
 
-            // ✅ Get or create the user
             User user = accountService.getOrCreateUser(username, String.valueOf(uuid), role, firstName, lastName, mobileNumber,accountNumber);
 
-            // ✅ Check if the account number already exists
             Account existingAccount = accountService.getAccountByNumber(accountNumber);
             if (existingAccount != null) {
                 request.setAttribute("error", "❌ Account number already exists. Please use a unique account number.");

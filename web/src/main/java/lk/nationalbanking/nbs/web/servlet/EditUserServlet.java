@@ -51,7 +51,7 @@ public class EditUserServlet extends HttpServlet {
             request.setAttribute("error", "❌ Error: " + e.getMessage());
         }
 
-        doGet(request, response); // reload updated data
+        doGet(request, response);
     }
 }
 

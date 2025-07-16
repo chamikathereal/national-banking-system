@@ -3,9 +3,8 @@ package lk.nationalbanking.nbs.core.enums;
 import jakarta.servlet.http.HttpServletRequest;
 
 public enum UserRole {
-    ADMIN("ADMIN", "/admin/admin_dashboard.jsp"),
-    STAFF("STAFF", "/staff_dashboard.jsp"),
-    CUSTOMER("CUSTOMER", "/user/dashboard.jsp");
+    ADMIN("ADMIN", "/admin/dashboard"),
+    CUSTOMER("CUSTOMER", "/user/account-overview");
 
     private final String roleName;
     private final String redirectPath;

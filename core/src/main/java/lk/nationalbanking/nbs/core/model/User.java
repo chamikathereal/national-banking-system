@@ -9,6 +9,7 @@ import java.util.Set;
 @Table(name = "users")
 public class User {
     @Id
+    @Column(name = "email")
     private String username;
 
     @Column(name = "first_name")
@@ -22,7 +23,7 @@ public class User {
     private String password;
 
     @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "username"))
+    @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "email"))
     @Column(name = "role")
     private Set<String> roles = new HashSet<>();
 

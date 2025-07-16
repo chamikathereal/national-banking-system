@@ -25,7 +25,6 @@ public class TransferServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // Show the user's accounts for the "from" dropdown
         String username = request.getUserPrincipal().getName();
         List<Account> accounts = accountService.getAccountsForUser(username);
         request.setAttribute("accounts", accounts);
@@ -49,7 +48,6 @@ public class TransferServlet extends HttpServlet {
             request.setAttribute("error", e.getMessage());
         }
 
-        // Reload accounts for the form
         String username = request.getUserPrincipal().getName();
         List<Account> accounts = accountService.getAccountsForUser(username);
         request.setAttribute("accounts", accounts);

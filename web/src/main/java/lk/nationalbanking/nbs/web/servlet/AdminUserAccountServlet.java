@@ -22,9 +22,6 @@ public class AdminUserAccountServlet extends HttpServlet {
     @EJB
     private AccountService accountService;
 
-    @EJB
-    private TransactionService transactionService;
-
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         List<User> users = accountService.getAllUsersWithAccounts();

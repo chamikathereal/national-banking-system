@@ -3,44 +3,62 @@
 <html>
 <head>
     <title>Edit Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<h2>Edit Your Profile</h2>
-<form method="post" action="${pageContext.request.contextPath}/user/edit-profile">
-    <table>
-        <tr>
-            <td>Username:</td>
-            <td><input type="text" name="username" value="${user.username}" readonly/></td>
-        </tr>
-        <tr>
-            <td>First Name:</td>
-            <td><input type="text" value="${user.firstName}" readonly/></td>
-        </tr>
-        <tr>
-            <td>Last Name:</td>
-            <td><input type="text" value="${user.lastName}" readonly/></td>
-        </tr>
-        <tr>
-            <td>Mobile Number:</td>
-            <td><input type="text" name="mobileNumber" value="${user.mobileNumber}" required/></td>
-        </tr>
-        <tr>
-            <td>New Password:</td>
-            <td><input type="password" name="password" required/></td>
-        </tr>
-        <tr>
-            <td>Confirm Password:</td>
-            <td><input type="password" name="confirmPassword" required/></td>
-        </tr>
-    </table>
-    <input type="submit" value="Update Profile"/>
-</form>
-<c:if test="${not empty error}">
-    <p style="color:red">${error}</p>
-</c:if>
-<c:if test="${not empty message}">
-    <p style="color:green">${message}</p>
-</c:if>
-<a href="${pageContext.request.contextPath}/user/account-overview">Back to Overview</a>
+<body class="container mt-5">
+
+<div class="row d-flex justify-content-center">
+    <div class="col-md-8">
+
+        <h2 class="mb-4">Edit Your Profile</h2>
+
+        <c:if test="${not empty error}">
+            <div class="alert alert-danger" role="alert">❌ ${error}</div>
+        </c:if>
+        <c:if test="${not empty message}">
+            <div class="alert alert-success" role="alert">✅ ${message}</div>
+        </c:if>
+
+        <form method="post" action="${pageContext.request.contextPath}/user/edit-profile" class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" value="${user.username}" class="form-control" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Mobile Number</label>
+                <input type="text" name="mobileNumber" value="${user.mobileNumber}" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                <input type="text" value="${user.firstName}" class="form-control" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" value="${user.lastName}" class="form-control" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">New Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" name="confirmPassword" class="form-control" required>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">🔒 Update Profile</button>
+                <a href="${pageContext.request.contextPath}/user/account-overview" class="btn btn-secondary ms-2">⬅️ Back to Overview</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
 </body>
 </html>

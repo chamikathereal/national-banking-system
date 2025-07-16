@@ -25,7 +25,6 @@ public class LoginDetailsMail extends Mailable {
 
         String fullName = firstName + " " + lastName;
 
-        // ✅ Use StringBuilder for HTML body (Java 11 safe)
         StringBuilder html = new StringBuilder();
         html.append("<html><body style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333;\">")
                 .append("<h2>Welcome to National Bank, ").append(fullName).append("!</h2>")

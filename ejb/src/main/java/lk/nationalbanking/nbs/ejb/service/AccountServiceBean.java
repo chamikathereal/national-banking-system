@@ -1,5 +1,6 @@
 package lk.nationalbanking.nbs.ejb.service;
 
+import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -9,6 +10,7 @@ import lk.nationalbanking.nbs.core.enums.AccountType;
 import lk.nationalbanking.nbs.core.interfaces.AccountService;
 import lk.nationalbanking.nbs.core.mail.LoginDetailsMail;
 import lk.nationalbanking.nbs.core.model.Account;
+import lk.nationalbanking.nbs.core.model.AuditLog;
 import lk.nationalbanking.nbs.core.model.User;
 import lk.nationalbanking.nbs.core.provider.MailServiceProvider;
 import lk.nationalbanking.nbs.core.util.AuditContext;
@@ -64,7 +66,7 @@ public class AccountServiceBean implements AccountService {
             long next = (maxAccountNumber != null) ? Long.parseLong(maxAccountNumber) + 1 : 1L;
             return String.format("%012d", next);
         } catch (Exception e) {
-            return "000000000001"; // fallback
+            return "000000000001";
         }
     }
 
@@ -80,8 +82,8 @@ public class AccountServiceBean implements AccountService {
             User user = new User();
             user.setUsername(username);
             user.setPassword(defaultPassword);
-            user.setFirstName(firstName); // ✅ NEW
-            user.setLastName(lastName);   // ✅ NEW
+            user.setFirstName(firstName);
+            user.setLastName(lastName);
             user.setMobileNumber(mobileNumber);
 
             Set<String> roles = new HashSet<>();
@@ -97,7 +99,6 @@ public class AccountServiceBean implements AccountService {
 
             em.persist(user);
 
-            // ✅ UPDATED: Add audit details
             String fullName = firstName + " " + lastName;
             String detail = String.format("%s (%s) has been registered.", fullName, username);
             AuditContext.setDetails(detail);
@@ -108,11 +109,10 @@ public class AccountServiceBean implements AccountService {
 
     @Override
     @RolesAllowed("ADMIN")
-    @Audit // ✅ UPDATED: Enable auditing for this method
+    @Audit
     public void createAccount(Account account) {
         em.persist(account);
 
-        // ✅ UPDATED: Add audit details
         User user = account.getUser();
         String name = user.getFirstName() + " " + user.getLastName();
         StringBuilder details = new StringBuilder();
@@ -140,7 +140,6 @@ public class AccountServiceBean implements AccountService {
         user.setPassword(password);
         em.merge(user);
 
-        // ✅ Add audit log details
         String details = String.format("User (%s) updated their profile: mobile or password.", username);
         AuditContext.setDetails(details);
     }
@@ -176,6 +175,42 @@ public class AccountServiceBean implements AccountService {
         String details = String.format("Admin updated account %s for user %s (%s %s).",
                 accountNumber, username, firstName, lastName);
         AuditContext.setDetails(details);
+    }
+
+    @Override
+    @PermitAll
+    public void updateDailyAccountBalances() {
+        List<Account> accounts = em.createQuery("SELECT a FROM Account a", Account.class).getResultList();
+
+        for (Account account : accounts) {
+            if ("INACTIVE".equalsIgnoreCase(account.getStatus())) {
+                continue;
+            }
+
+            BigDecimal balance = account.getBalance();
+
+            if (balance.compareTo(new BigDecimal("100.00")) < 0) {
+                System.out.println("⚠️ Low balance on account: " + account.getAccountNumber());
+            }
+
+            if (account.getAccountType() == AccountType.SAVINGS && balance.compareTo(BigDecimal.ZERO) < 0) {
+                account.setStatus("INACTIVE"); // Auto-freeze
+                System.out.println("❌ Account frozen due to negative balance: " + account.getAccountNumber());
+            }
+
+            em.merge(account);
+            System.out.println("Account: " + account.getAccountNumber());
+            System.out.println("ACCOUNT TYPE: " + account.getBalance());
+        }
+
+        System.out.println("✅ Daily account balance update complete.");
+    }
+
+    @Override
+    @RolesAllowed("ADMIN")
+    public List<AuditLog> getAllAuditLogs() {
+        return em.createQuery("SELECT a FROM AuditLog a ORDER BY a.timestamp DESC", AuditLog.class)
+                .getResultList();
     }
 
 

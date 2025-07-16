@@ -18,7 +18,6 @@ import lk.nationalbanking.nbs.core.interfaces.AuditLogService;
 import java.io.IOException;
 import java.time.LocalDateTime;
 
-// Adjust the URL pattern as needed
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
@@ -52,7 +51,6 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Forward GET requests to login.jsp
         request.getRequestDispatcher("/login.jsp").forward(request, response);
         System.out.println("doGet is called");
     }

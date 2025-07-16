@@ -2,6 +2,7 @@ package lk.nationalbanking.nbs.core.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @Entity
 @Table(name = "audit_log")
@@ -10,10 +11,11 @@ public class AuditLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "email")
     private String username;
-    private String action;      // e.g., "LOGIN"
-    private String outcome;     // "SUCCESS" or "FAILURE"
-    private String details;     // Error or info
+    private String action;
+    private String outcome;
+    private String details;
     private LocalDateTime timestamp;
 
     public Long getId() {
@@ -62,5 +64,11 @@ public class AuditLog {
 
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
+    }
+
+    public String getFormattedTimestamp() {
+        if (timestamp == null) return "";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MMM-dd hh:mm a");
+        return timestamp.format(formatter);
     }
 }

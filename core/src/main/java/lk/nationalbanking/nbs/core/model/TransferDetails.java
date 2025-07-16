@@ -8,7 +8,7 @@ public class TransferDetails implements Serializable {
     private String toAccount;
     private BigDecimal amount;
     private String description;
-    private String schedulerUsername; // NEW
+    private String schedulerUsername;
 
     public TransferDetails() {}
 

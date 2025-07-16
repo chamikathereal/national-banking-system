@@ -91,7 +91,7 @@ public class AuditInterceptor {
                 }
                 break;
 
-            case "updateUserProfile": // ✅ NEW
+            case "updateUserProfile":
                 auditAction = AuditAction.PROFILE_UPDATED;
                 if (ic.getParameters().length > 0 && ic.getParameters()[0] instanceof String) {
                     username = (String) ic.getParameters()[0];
@@ -106,10 +106,9 @@ public class AuditInterceptor {
                 break;
 
             default:
-                return ic.proceed(); // skip audit for other methods
+                return ic.proceed();
         }
 
-        // ✅ Default fallback username
         if (username == null && securityContext.getCallerPrincipal() != null) {
             username = securityContext.getCallerPrincipal().getName();
         }

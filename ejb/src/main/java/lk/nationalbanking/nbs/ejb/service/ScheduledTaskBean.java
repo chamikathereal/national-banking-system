@@ -36,7 +36,7 @@ public class ScheduledTaskBean implements ScheduledTask {
     public void executeScheduledTransfer(Timer timer) {
         TransferDetails transferDetails = (TransferDetails) timer.getInfo();
         try {
-            transactionService.transferFundsSystem(transferDetails); // ✅ Pass TransferDetails
+            transactionService.transferFundsSystem(transferDetails);
             System.out.println("Scheduled transfer executed: " + transferDetails);
         } catch (Exception e) {
             System.err.println("Scheduled transfer failed: " + transferDetails + " Error: " + e.getMessage());

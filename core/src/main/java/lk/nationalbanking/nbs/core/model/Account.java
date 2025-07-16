@@ -18,16 +18,16 @@ public class Account {
 
     private BigDecimal balance;
 
-    private String status; // ACTIVE, INACTIVE, etc.
+    private String status;
 
-    private BigDecimal interestRate; // Annual interest rate (e.g., 0.03 for 3%)
+    private BigDecimal interestRate;
 
-    @Enumerated(EnumType.STRING) // e.g., "SAVINGS", "CURRENT"
+    @Enumerated(EnumType.STRING)
     @Column(name = "account_type")
     private AccountType accountType;
 
     @ManyToOne
-    @JoinColumn(name = "username", referencedColumnName = "username")
+    @JoinColumn(name = "email", referencedColumnName = "email")
     private User user;
 
     public Long getAccountId() {

@@ -1,47 +1,69 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: ASUS
-  Date: 7/11/2025
-  Time: 10:42 PM
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
 <head>
   <title>Schedule Transfer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<h2>Schedule a Fund Transfer</h2>
-<form method="post" action="${pageContext.request.contextPath}/user/schedule-transfer">
-  <label for="fromAccount">From Account:</label>
-  <select id="fromAccount" name="fromAccount">
-    <c:forEach var="account" items="${accounts}">
-      <option value="${account.accountNumber}">${account.accountNumber}</option>
-    </c:forEach>
-  </select><br/><br/>
+<body class="container mt-5">
 
-  <label for="toAccount">To Account:</label>
-  <input type="text" id="toAccount" name="toAccount" required/><br/><br/>
+<div class="row d-flex justify-content-center">
+  <div class="col-8">
 
-  <label for="amount">Amount:</label>
-  <input type="number" id="amount" name="amount" step="0.01" required/><br/><br/>
+    <h2 class="mb-4">Schedule a Fund Transfer</h2>
 
-  <label for="description">Description:</label>
-  <input type="text" id="description" name="description"/><br/><br/>
+    <c:if test="${not empty error}">
+      <div class="alert alert-danger" role="alert">
+        ⚠️ ${error}
+      </div>
+    </c:if>
+    <c:if test="${not empty message}">
+      <div class="alert alert-success" role="alert">
+        ✅ ${message}
+      </div>
+    </c:if>
 
-  <label for="execTime">Scheduled Date & Time (yyyy-MM-ddTHH:mm):</label>
-  <input type="datetime-local" id="execTime" name="execTime" required/><br/><br/>
+    <form method="post" action="${pageContext.request.contextPath}/user/schedule-transfer" class="row g-3">
 
-  <input type="submit" value="Schedule Transfer"/>
-</form>
-<a href="${pageContext.request.contextPath}/user/account-overview">Back to Accounts</a>
-<c:if test="${not empty error}">
-  <p style="color:red;">${error}</p>
-</c:if>
-<c:if test="${not empty message}">
-  <p style="color:green;">${message}</p>
-</c:if>
+      <div class="col-md-12">
+        <label for="fromAccount" class="form-label">From Account</label>
+        <select id="fromAccount" name="fromAccount" class="form-select" required>
+          <c:forEach var="account" items="${accounts}">
+            <option value="${account.accountNumber}">
+                ${account.accountNumber} - LKR ${account.balance}
+            </option>
+          </c:forEach>
+        </select>
+      </div>
+
+      <div class="col-md-12">
+        <label for="toAccount" class="form-label">To Account</label>
+        <input type="text" id="toAccount" name="toAccount" class="form-control" required/>
+      </div>
+
+      <div class="col-md-12">
+        <label for="amount" class="form-label">Amount (LKR)</label>
+        <input type="number" id="amount" name="amount" step="0.01" class="form-control" required/>
+      </div>
+
+      <div class="col-md-12">
+        <label for="description" class="form-label">Description</label>
+        <input type="text" id="description" name="description" class="form-control"/>
+      </div>
+
+      <div class="col-md-12">
+        <label for="execTime" class="form-label">Scheduled Date & Time</label>
+        <input type="datetime-local" id="execTime" name="execTime" class="form-control" required/>
+      </div>
+
+      <div class="col-12">
+        <button type="submit" class="btn btn-success">⏳ Schedule Transfer</button>
+        <a href="${pageContext.request.contextPath}/user/account-overview" class="btn btn-secondary ms-2">⬅️ Back to Accounts</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+
 </body>
 </html>
-
