@@ -38,11 +38,10 @@
             <button type="submit" class="btn btn-primary">Login</button>
         </div>
 
-        <c:if test="${not empty param.error}">
-            <div class="alert alert-danger mt-3 mb-0" role="alert">
-                Invalid username or password. Please try again.
-            </div>
+        <c:if test="${not empty error}">
+            <div class="alert alert-danger mt-3 mb-0" role="alert">${error}</div>
         </c:if>
+
     </form>
 </div>
 

@@ -12,6 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lk.nationalbanking.nbs.core.enums.AuditAction;
+import lk.nationalbanking.nbs.core.exception.LoginFailedException;
 import lk.nationalbanking.nbs.core.interfaces.AuditLogService;
 
 
@@ -38,13 +39,19 @@ public class LoginServlet extends HttpServlet {
                 .credential(new UsernamePasswordCredential(username, password));
         AuthenticationStatus status = securityContext.authenticate(request, response, params);
 
-        if (status == AuthenticationStatus.SUCCESS) {
-            auditLogService.log(username, AuditAction.LOGIN, "SUCCESS", "User logged in successfully", LocalDateTime.now());
-            response.sendRedirect(request.getContextPath() + "/redirector");
-        } else {
-            auditLogService.log(username, AuditAction.LOGIN, "FAILURE", "Invalid credentials", LocalDateTime.now());
-            response.sendRedirect(request.getContextPath() + "/login.jsp");
+        try {
+            if (status == AuthenticationStatus.SUCCESS) {
+                auditLogService.log(username, AuditAction.LOGIN, "SUCCESS", "User logged in successfully", LocalDateTime.now());
+                response.sendRedirect(request.getContextPath() + "/redirector");
+            } else {
+                auditLogService.log(username, AuditAction.LOGIN, "FAILURE", "Invalid credentials", LocalDateTime.now());
+                throw new LoginFailedException("Invalid username or password");
+            }
+        } catch (LoginFailedException e) {
+            request.setAttribute("error", e.getMessage());
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
         }
+
     }
 
 

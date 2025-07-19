@@ -1,11 +1,13 @@
 package lk.nationalbanking.nbs.web.servlet;
 
 import jakarta.ejb.EJB;
+import jakarta.ejb.EJBAccessException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lk.nationalbanking.nbs.core.exception.InsufficientFundsException;
 import lk.nationalbanking.nbs.core.interfaces.AccountService;
 import lk.nationalbanking.nbs.core.interfaces.ScheduledTask;
 import lk.nationalbanking.nbs.core.model.Account;
@@ -51,8 +53,14 @@ public class ScheduleTransferServlet extends HttpServlet {
             scheduledTask.scheduleTransfer(fromAccount, toAccount, amount, description, execTime, schedulerUsername);
 
             request.setAttribute("message", "Scheduled transfer created successfully!");
+
+        } catch (EJBAccessException e) {
+            request.setAttribute("error", "You are not authorized to perform this operation.");
+            request.getRequestDispatcher("/error/unauthorized.jsp").forward(request, response);
+            return;
         } catch (Exception e) {
-            request.setAttribute("error", "Failed to schedule transfer: " + e.getMessage());
+            request.setAttribute("error", "An unexpected error occurred. Please try again.");
+            e.printStackTrace();
         }
 
         String username = request.getUserPrincipal().getName();

@@ -7,6 +7,7 @@ import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import lk.nationalbanking.nbs.core.exception.InsufficientFundsException;
 import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.Transaction;
@@ -29,7 +30,7 @@ public class TransactionServiceBean implements TransactionService {
     @RolesAllowed(RoleConstants.CUSTOMER)
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
     @Audit
-    public void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception {
+    public void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws InsufficientFundsException {
         performTransfer(fromAccountNumber, toAccountNumber, amount, description);
     }
 
@@ -38,7 +39,7 @@ public class TransactionServiceBean implements TransactionService {
     @PermitAll
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
     @Audit
-    public void transferFundsSystem(TransferDetails transferDetails) throws Exception {
+    public void transferFundsSystem(TransferDetails transferDetails) throws InsufficientFundsException {
         performTransfer(
                 transferDetails.getFromAccount(),
                 transferDetails.getToAccount(),
@@ -81,7 +82,7 @@ public class TransactionServiceBean implements TransactionService {
                 .getResultList();
     }
 
-    private void performTransfer(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws Exception {
+    private void performTransfer(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws InsufficientFundsException {
         List<Account> accounts = em.createQuery(
                         "SELECT a FROM Account a WHERE a.accountNumber IN (:a1, :a2) ORDER BY a.accountNumber",
                         Account.class)
@@ -93,7 +94,7 @@ public class TransactionServiceBean implements TransactionService {
         Account to = accounts.get(0).getAccountNumber().equals(fromAccountNumber) ? accounts.get(1) : accounts.get(0);
 
         if (from.getBalance().compareTo(amount) < 0) {
-            throw new Exception("Insufficient funds");
+            throw new InsufficientFundsException("Insufficient funds in your account " + fromAccountNumber);
         }
 
         from.setBalance(from.getBalance().subtract(amount));

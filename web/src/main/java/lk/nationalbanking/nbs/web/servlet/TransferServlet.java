@@ -1,11 +1,13 @@
 package lk.nationalbanking.nbs.web.servlet;
 
 import jakarta.ejb.EJB;
+import jakarta.ejb.EJBAccessException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lk.nationalbanking.nbs.core.exception.InsufficientFundsException;
 import lk.nationalbanking.nbs.core.interfaces.AccountService;
 import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Account;
@@ -44,8 +46,15 @@ public class TransferServlet extends HttpServlet {
             BigDecimal amount = new BigDecimal(amountStr);
             transactionService.transferFunds(fromAccount, toAccount, amount, description);
             request.setAttribute("message", "Transfer successful!");
-        } catch (Exception e) {
+        } catch (InsufficientFundsException e) {
             request.setAttribute("error", e.getMessage());
+        } catch (EJBAccessException e) {
+            request.setAttribute("error", "You are not authorized to perform this operation.");
+            request.getRequestDispatcher("/error/unauthorized.jsp").forward(request, response);
+            return; // Stop further processing
+        } catch (Exception e) {
+            request.setAttribute("error", "An unexpected error occurred. Please try again.");
+            e.printStackTrace();
         }
 
         String username = request.getUserPrincipal().getName();
