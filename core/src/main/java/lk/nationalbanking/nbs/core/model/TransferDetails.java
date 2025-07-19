@@ -9,15 +9,17 @@ public class TransferDetails implements Serializable {
     private BigDecimal amount;
     private String description;
     private String schedulerUsername;
+    private String transactionType;
 
     public TransferDetails() {}
 
-    public TransferDetails(String fromAccount, String toAccount, BigDecimal amount, String description, String schedulerUsername) {
+    public TransferDetails(String fromAccount, String toAccount, BigDecimal amount, String description, String schedulerUsername, String transactionType) {
         this.fromAccount = fromAccount;
         this.toAccount = toAccount;
         this.amount = amount;
         this.description = description;
         this.schedulerUsername = schedulerUsername;
+        this.transactionType = transactionType;
     }
 
     public String getFromAccount() {
@@ -58,5 +60,13 @@ public class TransferDetails implements Serializable {
 
     public void setSchedulerUsername(String schedulerUsername) {
         this.schedulerUsername = schedulerUsername;
+    }
+
+    public String getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
     }
 }

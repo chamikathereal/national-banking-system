@@ -1,13 +1,17 @@
 package lk.nationalbanking.nbs.core.model;
 
 import jakarta.persistence.*;
+
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 @Entity
 @Table(name = "users")
-public class User {
+public class User implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     @Id
     @Column(name = "email")
     private String username;
@@ -29,6 +33,9 @@ public class User {
 
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Account> accounts;
+
+    public User() {
+    }
 
     public String getUsername() {
         return username;

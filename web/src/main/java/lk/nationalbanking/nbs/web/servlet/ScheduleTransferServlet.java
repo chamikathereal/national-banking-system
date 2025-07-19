@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lk.nationalbanking.nbs.core.exception.InsufficientFundsException;
+import lk.nationalbanking.nbs.core.exception.InvalidAccountException;
 import lk.nationalbanking.nbs.core.interfaces.AccountService;
 import lk.nationalbanking.nbs.core.interfaces.ScheduledTask;
 import lk.nationalbanking.nbs.core.model.Account;
@@ -49,11 +50,15 @@ public class ScheduleTransferServlet extends HttpServlet {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm");
             Date execTime = sdf.parse(execTimeStr);
 
+            String transactionType = "SCHEDULED TRANSFER";
+
             String schedulerUsername = request.getUserPrincipal().getName();
-            scheduledTask.scheduleTransfer(fromAccount, toAccount, amount, description, execTime, schedulerUsername);
+            scheduledTask.scheduleTransfer(fromAccount, toAccount, amount, description, execTime, schedulerUsername,transactionType);
 
             request.setAttribute("message", "Scheduled transfer created successfully!");
 
+        } catch (InsufficientFundsException | InvalidAccountException e) {
+            request.setAttribute("error", e.getMessage());
         } catch (EJBAccessException e) {
             request.setAttribute("error", "You are not authorized to perform this operation.");
             request.getRequestDispatcher("/error/unauthorized.jsp").forward(request, response);

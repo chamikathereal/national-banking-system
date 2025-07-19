@@ -8,6 +8,7 @@ import jakarta.ejb.TransactionAttributeType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import lk.nationalbanking.nbs.core.exception.InsufficientFundsException;
+import lk.nationalbanking.nbs.core.exception.InvalidAccountException;
 import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.Transaction;
@@ -30,8 +31,9 @@ public class TransactionServiceBean implements TransactionService {
     @RolesAllowed(RoleConstants.CUSTOMER)
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
     @Audit
-    public void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws InsufficientFundsException {
-        performTransfer(fromAccountNumber, toAccountNumber, amount, description);
+    public void transferFunds(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description,String transactionType)
+            throws InsufficientFundsException,InvalidAccountException {
+        performTransfer(fromAccountNumber, toAccountNumber, amount, description , transactionType);
     }
 
 
@@ -39,12 +41,13 @@ public class TransactionServiceBean implements TransactionService {
     @PermitAll
     @TransactionAttribute(TransactionAttributeType.REQUIRED)
     @Audit
-    public void transferFundsSystem(TransferDetails transferDetails) throws InsufficientFundsException {
+    public void transferFundsSystem(TransferDetails transferDetails) throws InsufficientFundsException, InvalidAccountException {
         performTransfer(
                 transferDetails.getFromAccount(),
                 transferDetails.getToAccount(),
                 transferDetails.getAmount(),
-                transferDetails.getDescription()
+                transferDetails.getDescription(),
+                transferDetails.getTransactionType()
         );
 
         String detail = String.format("LKR %.2f successfully transferred to %s from %s",
@@ -82,13 +85,17 @@ public class TransactionServiceBean implements TransactionService {
                 .getResultList();
     }
 
-    private void performTransfer(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description) throws InsufficientFundsException {
+    private void performTransfer(String fromAccountNumber, String toAccountNumber, BigDecimal amount, String description,String transactionType) throws InsufficientFundsException,InvalidAccountException {
         List<Account> accounts = em.createQuery(
                         "SELECT a FROM Account a WHERE a.accountNumber IN (:a1, :a2) ORDER BY a.accountNumber",
                         Account.class)
                 .setParameter("a1", fromAccountNumber)
                 .setParameter("a2", toAccountNumber)
                 .getResultList();
+
+        if (accounts.size() < 2) {
+            throw new InvalidAccountException("Invalid account number. Please check the account numbers.");
+        }
 
         Account from = accounts.get(0).getAccountNumber().equals(fromAccountNumber) ? accounts.get(0) : accounts.get(1);
         Account to = accounts.get(0).getAccountNumber().equals(fromAccountNumber) ? accounts.get(1) : accounts.get(0);
@@ -100,8 +107,8 @@ public class TransactionServiceBean implements TransactionService {
         from.setBalance(from.getBalance().subtract(amount));
         to.setBalance(to.getBalance().add(amount));
 
-        em.persist(new Transaction("TRANSFER", from, amount.negate(), LocalDateTime.now(), "SUCCESS", description));
-        em.persist(new Transaction("TRANSFER", to, amount, LocalDateTime.now(), "SUCCESS", description));
+        em.persist(new Transaction(transactionType, from, amount.negate(), LocalDateTime.now(), "SUCCESS", description));
+        em.persist(new Transaction(transactionType, to, amount, LocalDateTime.now(), "SUCCESS", description));
 
         em.merge(from);
         em.merge(to);

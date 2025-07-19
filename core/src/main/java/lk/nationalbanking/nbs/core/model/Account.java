@@ -3,11 +3,14 @@ package lk.nationalbanking.nbs.core.model;
 import jakarta.persistence.*;
 import lk.nationalbanking.nbs.core.enums.AccountType;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "accounts")
-public class Account {
+public class Account implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     @Id
     @Column(name = "account_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,6 +32,9 @@ public class Account {
     @ManyToOne
     @JoinColumn(name = "email", referencedColumnName = "email")
     private User user;
+
+    public Account() {
+    }
 
     public Long getAccountId() {
         return accountId;

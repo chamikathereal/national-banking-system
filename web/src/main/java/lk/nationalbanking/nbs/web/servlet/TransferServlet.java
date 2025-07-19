@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lk.nationalbanking.nbs.core.exception.InsufficientFundsException;
+import lk.nationalbanking.nbs.core.exception.InvalidAccountException;
 import lk.nationalbanking.nbs.core.interfaces.AccountService;
 import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Account;
@@ -42,11 +43,13 @@ public class TransferServlet extends HttpServlet {
         String amountStr = request.getParameter("amount");
         String description = request.getParameter("description");
 
+        String transactionType = "MANUAL TRANSFER";
+
         try {
             BigDecimal amount = new BigDecimal(amountStr);
-            transactionService.transferFunds(fromAccount, toAccount, amount, description);
+            transactionService.transferFunds(fromAccount, toAccount, amount, description,transactionType);
             request.setAttribute("message", "Transfer successful!");
-        } catch (InsufficientFundsException e) {
+        } catch (InsufficientFundsException | InvalidAccountException e) {
             request.setAttribute("error", e.getMessage());
         } catch (EJBAccessException e) {
             request.setAttribute("error", "You are not authorized to perform this operation.");
