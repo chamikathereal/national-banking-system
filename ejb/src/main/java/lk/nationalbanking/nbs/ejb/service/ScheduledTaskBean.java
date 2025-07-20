@@ -32,27 +32,28 @@ public class ScheduledTaskBean implements ScheduledTask {
     @EJB
     private AccountService accountService;
 
+    // Create a one time timer for each scheduled transfer
     @Override
     @RolesAllowed(RoleConstants.CUSTOMER)
     public void scheduleTransfer(String fromAccount, String toAccount, BigDecimal amount,
-                                 String description, Date execTime, String schedulerUsername ,String transactionType)throws InsufficientFundsException, InvalidAccountException {
+                                 String description, Date execTime, String schedulerUsername ,String transactionType)
+            throws InsufficientFundsException, InvalidAccountException {
 
         if (accountService.getAccountByNumber(toAccount) == null ) {
             throw new InvalidAccountException("Invalid account number. Please check the account numbers.");
         }
-
         if (!hasEnoughBalance(fromAccount, amount)) {
             System.out.println("Not enough funds to schedule transfer");
             throw new InsufficientFundsException("Not enough funds to schedule transfer in your account: " + fromAccount);
 
         }
-
         TransferDetails transferDetails = new TransferDetails(fromAccount, toAccount, amount, description, schedulerUsername, transactionType);
         TimerConfig config = new TimerConfig(transferDetails, false);
         timerService.createSingleActionTimer(execTime, config);
 
     }
 
+    // Method called when the timer fires
     @Override
     @Timeout
     public void executeScheduledTransfer(Timer timer) {

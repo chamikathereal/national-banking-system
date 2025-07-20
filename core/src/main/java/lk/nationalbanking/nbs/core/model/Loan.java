@@ -16,13 +16,13 @@ public class Loan {
     private LocalDateTime requestDateTime;
 
     @Column(name = "status")
-    private String status; // PENDING, APPROVED, REJECTED
+    private String status;
 
     @ManyToOne
     @JoinColumn(name = "account_id")
     private Account account;
 
-    // Getters and setters
+
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

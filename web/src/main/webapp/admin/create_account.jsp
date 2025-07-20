@@ -69,7 +69,7 @@
             </div>
 
             <div class="col-md-6">
-                <label for="username" class="form-label">Customer Username</label>
+                <label for="username" class="form-label">Email</label>
                 <input type="text" id="username" name="username" class="form-control" required/>
             </div>
 

@@ -8,7 +8,7 @@
         <jta-data-source>national_bank_jdbc</jta-data-source>
         <class>lk.nationalbanking.nbs.core.model.User</class>
         <class>lk.nationalbanking.nbs.core.model.AuditLog</class>
-        <!-- Add other entities as needed -->
+
         <properties>
             <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
             <property name="hibernate.transaction.jta.platform"

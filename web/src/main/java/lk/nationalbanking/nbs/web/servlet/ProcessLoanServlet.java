@@ -35,7 +35,7 @@ public class ProcessLoanServlet extends HttpServlet {
             message = "Error: " + e.getMessage();
         }
         req.setAttribute("message", message);
-        // Reload loan list
+
         req.getRequestDispatcher("/admin/loan-requests").forward(req, resp);
     }
 }

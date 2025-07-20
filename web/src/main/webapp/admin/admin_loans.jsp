@@ -69,7 +69,7 @@
                 </tbody>
             </table>
         </div>
-        <a href="${pageContext.request.contextPath}/user/account-overview" class="btn btn-secondary mt-3">⬅️ Back to
+        <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn btn-secondary mt-3">⬅️ Back to
             Accounts</a>
     </div>
 </div>

@@ -6,7 +6,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lk.nationalbanking.nbs.core.interfaces.AccountService;
 import lk.nationalbanking.nbs.core.interfaces.TransactionService;
 import lk.nationalbanking.nbs.core.model.Transaction;
 
@@ -15,9 +14,6 @@ import java.util.List;
 
 @WebServlet("/user/transaction-history")
 public class TransactionHistoryServlet extends HttpServlet {
-
-    @EJB
-    private AccountService accountService;
 
     @EJB
     private TransactionService transactionService;

@@ -45,8 +45,14 @@ public class TransferServlet extends HttpServlet {
 
         String transactionType = "MANUAL TRANSFER";
 
+        if (amountStr == null || amountStr.trim().isEmpty()) {
+            request.setAttribute("error", "Amount is required.");
+            return;
+        }
+        BigDecimal amount = new BigDecimal(amountStr);
+
+
         try {
-            BigDecimal amount = new BigDecimal(amountStr);
             transactionService.transferFunds(fromAccount, toAccount, amount, description,transactionType);
             request.setAttribute("message", "Transfer successful!");
         } catch (InsufficientFundsException | InvalidAccountException e) {
@@ -54,7 +60,7 @@ public class TransferServlet extends HttpServlet {
         } catch (EJBAccessException e) {
             request.setAttribute("error", "You are not authorized to perform this operation.");
             request.getRequestDispatcher("/error/unauthorized.jsp").forward(request, response);
-            return; // Stop further processing
+            return;
         } catch (Exception e) {
             request.setAttribute("error", "An unexpected error occurred. Please try again.");
             e.printStackTrace();

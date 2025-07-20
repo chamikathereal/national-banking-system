@@ -16,6 +16,7 @@ public class InterestSchedulerBean {
     //Testing
     //@Schedule(second = "*/5", minute = "*", hour = "*", persistent = true)
 
+    //Runs automatically at midnight on the 1st day of each month
     @Schedule(dayOfMonth = "1", hour = "0", minute = "0", second = "0", persistent = true)
     public void execute() {
         interestCalculatorBean.applyInterestToAllAccounts();

@@ -1,6 +1,6 @@
 package lk.nationalbanking.nbs.ejb.service;
 
-import jakarta.annotation.Resource;
+
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.*;
 import jakarta.inject.Inject;
@@ -9,7 +9,6 @@ import jakarta.transaction.UserTransaction;
 import lk.nationalbanking.nbs.core.interfaces.LoanService;
 import lk.nationalbanking.nbs.core.model.Account;
 import lk.nationalbanking.nbs.core.model.Loan;
-import lk.nationalbanking.nbs.core.model.User;
 import lk.nationalbanking.nbs.core.util.RoleConstants;
 
 import java.math.BigDecimal;
@@ -26,7 +25,6 @@ public class LoanServiceBean implements LoanService {
     @Inject
     private UserTransaction userTransaction;
 
-    // User requests a loan
     @Override
     public void requestLoan(String accountNumber, BigDecimal amount) {
         try {
@@ -48,13 +46,11 @@ public class LoanServiceBean implements LoanService {
             try {
                 userTransaction.rollback();
             } catch (Exception ignored) {}
-            // Optionally propagate/handle exception
             throw new EJBException("Loan request failed", e);
         }
     }
 
 
-    // Admin lists all loans (optionally filter by status)
     @Override
     public List<Loan> getAllLoans() {
         return em.createQuery(
@@ -70,7 +66,6 @@ public class LoanServiceBean implements LoanService {
                 .getResultList();
     }
 
-    // Approve or reject a loan (atomic with UserTransaction)
     @Override
     @RolesAllowed(RoleConstants.ADMIN)
     public String processLoan(Long loanId, boolean approve) {
@@ -82,7 +77,6 @@ public class LoanServiceBean implements LoanService {
                 return "Loan request not found or already processed.";
             }
             if (approve) {
-                // Debit from National Bank's main account
                 Account bankAccount = em.createQuery("SELECT a FROM Account a WHERE a.accountNumber = :accNum", Account.class)
                         .setParameter("accNum", "NATIONAL_BANK_ACCOUNT")
                         .getSingleResult();
@@ -94,12 +88,10 @@ public class LoanServiceBean implements LoanService {
                 bankAccount.setBalance(bankAccount.getBalance().subtract(loan.getAmount()));
                 em.merge(bankAccount);
 
-                // Credit to user account
                 Account userAccount = loan.getAccount();
                 userAccount.setBalance(userAccount.getBalance().add(loan.getAmount()));
                 em.merge(userAccount);
 
-                // Mark loan approved
                 loan.setStatus("APPROVED");
                 em.merge(loan);
             } else {
