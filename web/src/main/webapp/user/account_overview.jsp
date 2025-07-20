@@ -13,6 +13,7 @@
     <a class="btn btn-primary me-2" href="${pageContext.request.contextPath}/user/transfer">Make a Transfer</a>
     <a class="btn btn-secondary me-2" href="${pageContext.request.contextPath}/user/schedule-transfer">Schedule a
         Transfer</a>
+    <a class="btn btn-outline-success" href="${pageContext.request.contextPath}/user/request-loan">Request Loan</a>
     <a class="btn btn-outline-dark" href="${pageContext.request.contextPath}/user/edit-profile">Edit Profile</a>
     <a class="btn btn-danger" href="${pageContext.request.contextPath}/logout">Logout</a>
 </div>
@@ -31,7 +32,8 @@
         <th>Account Number</th>
         <th>Balance (LKR)</th>
         <th>Status</th>
-        <th>Actions</th>
+        <th>Transactions</th>
+        <th>Loans</th>
     </tr>
     </thead>
     <tbody>
@@ -62,6 +64,9 @@
                    href="${pageContext.request.contextPath}/user/transaction-history?accountNumber=${account.accountNumber}">
                     View Transactions
                 </a>
+            </td>
+            <td>
+                <a href="${pageContext.request.contextPath}/user/loan-history" class="btn btn-outline-primary">My Loan Requests</a>
             </td>
         </tr>
     </c:forEach>

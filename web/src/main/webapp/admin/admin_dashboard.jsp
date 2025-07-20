@@ -74,6 +74,7 @@
 
         <a href="${pageContext.request.contextPath}/admin/create-account" class="btn btn-primary btn-lg px-4">Create Account</a>
         <a href="${pageContext.request.contextPath}/admin/user-accounts" class="btn btn-secondary btn-lg px-4">Users Accounts</a>
+        <a href="${pageContext.request.contextPath}/admin/loan-requests" class="btn btn-info btn-lg px-4 text-white">Review Loan</a>
         <a href="${pageContext.request.contextPath}/admin/audit-logs" class="btn btn-info btn-lg px-4 text-white">Audit Logs</a>
         <a href="${pageContext.request.contextPath}/logout" class="btn btn-outline-danger btn-lg px-4">Logout</a>
 
